@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeler — luau.info</title>
+  <meta name="description" content="Syntaxsovereign — Roblox Luau anti-cheat, admin paneli ve Discord bot projeleri." />
+  <meta name="theme-color" content="#020203" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="canonical" href="https://luau.info/projects.html" />
+  <meta property="og:title" content="Projeler — luau.info" />
+  <meta property="og:image" content="https://luau.info/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='8' fill='%23020203'/%3E%3Cpath d='M11 9.5H13.8V19.6H21.2V22.5H11V9.5Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/site.css" />
+</head>
+<body data-title-key="projects.title">
+  <canvas id="ambient-bg" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" data-id="brand">luau<span>.info</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Ana gezinme">
+          <a href="./projects.html" aria-current="page" data-i18n="nav.projects">Projeler</a>
+          <a href="./approach.html" data-i18n="nav.approach">Hakkımda</a>
+          <a href="./history.html" data-i18n="nav.history">Geçmiş</a>
+          <a href="./contact.html" data-i18n="nav.contact">İletişim</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <button type="button" class="lang-btn is-active" data-lang="tr" aria-pressed="true">TR</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <p class="page-eyebrow enter" style="--d:0ms" data-i18n="projects.eyebrow">01 · Projeler</p>
+      <h1 class="page-heading enter" style="--d:70ms" data-i18n="projects.heading">Seçili Projeler.</h1>
+
+      <div class="projects-grid">
+        <article class="project-card enter" style="--d:130ms">
+          <div class="pc-head">
+            <span class="pc-num">01</span>
+            <span class="pc-type" data-i18n="p1.type">Roblox · Anti-Cheat</span>
+          </div>
+          <h2 class="pc-title">Aegis Anti-Cheat</h2>
+          <p class="pc-desc" data-i18n="p1.desc">
+            Sunucu tarafında çalışan, hile ve exploit denemelerini engelleyen Roblox koruma sistemi.
+          </p>
+          <div class="pc-foot">
+            <span>Luau</span>
+            <span>Anti-Cheat</span>
+            <span>Roblox Studio</span>
+          </div>
+        </article>
+
+        <article class="project-card enter" style="--d:190ms">
+          <div class="pc-head">
+            <span class="pc-num">02</span>
+            <span class="pc-type" data-i18n="p2.type">Roblox · Admin Paneli</span>
+          </div>
+          <h2 class="pc-title">Syntax Admin Panel</h2>
+          <p class="pc-desc" data-i18n="p2.desc">
+            Yasaklama, kick ve yetkili loglarını tek panelde toplayan oyun içi yönetim sistemi.
+          </p>
+          <div class="pc-foot">
+            <span>Luau</span>
+            <span>GUI</span>
+            <span>Command Parser</span>
+          </div>
+        </article>
+
+        <article class="project-card enter" style="--d:250ms">
+          <div class="pc-head">
+            <span class="pc-num">03</span>
+            <span class="pc-type" data-i18n="p3.type">Discord · Güvenlik</span>
+          </div>
+          <h2 class="pc-title">Process Guard Bot</h2>
+          <p class="pc-desc" data-i18n="p3.desc">
+            Silinen kanal ve rolleri otomatik geri yükleyen, raid engellemeli Discord güvenlik botu.
+          </p>
+          <div class="pc-foot">
+            <span>Node.js</span>
+            <span>Discord.js</span>
+            <span>Audit Log</span>
+          </div>
+        </article>
+
+        <article class="project-card enter" style="--d:310ms">
+          <div class="pc-head">
+            <span class="pc-num">04</span>
+            <span class="pc-type" data-i18n="p4.type">Discord · Yönetim</span>
+          </div>
+          <h2 class="pc-title">Departman Bot</h2>
+          <p class="pc-desc" data-i18n="p4.desc">
+            Yetkili mesai sürelerini ve ticket süreçlerini düzenleyen sade Discord yönetim botu.
+          </p>
+          <div class="pc-foot">
+            <span>Node.js</span>
+            <span>Discord.js</span>
+            <span>JSON</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-id="copyright">© 2026 Syntaxsovereign (duce) · luau.info</span>
+      <span data-i18n="footer.status">İş tekliflerine açık</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./assets/site.js"></script>
+</body>
+</html>
