@@ -7,14 +7,14 @@
   <meta name="description" content="Syntaxsovereign — Roblox Luau anti-cheat, admin panel, and Discord bot projects." />
   <meta name="theme-color" content="#020203" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="canonical" href="https://luau.info/projects.html" />
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://luau.info/projects" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="luau.info" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:url" content="https://luau.info/projects.html" />
+  <meta property="og:url" content="https://luau.info/projects" />
   <meta property="og:title" content="Projects — luau.info" />
   <meta property="og:description" content="Roblox Luau anti-cheat, admin panel, and Discord bot projects by Syntaxsovereign." />
   <meta property="og:image" content="https://luau.info/og.png" />
@@ -28,8 +28,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/site.css?v=6" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css?v=21" />
   <script>try{if(sessionStorage.getItem("luau_entered")==="1")document.documentElement.classList.add("enter-skip")}catch(_){}</script>
   <noscript><style>#enter-screen{display:none!important}</style></noscript>
 </head>
@@ -40,13 +40,13 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="./index.html" data-id="brand">luau<span>.info</span></a>
+      <a class="brand" href="/" data-id="brand">luau<span>.info</span></a>
       <div class="nav-right">
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href="./projects.html" aria-current="page" data-i18n="nav.projects">Projects</a>
-          <a href="./approach.html" data-i18n="nav.approach">About</a>
-          <a href="./history.html" data-i18n="nav.history">History</a>
-          <a href="./contact.html" data-i18n="nav.contact">Contact</a>
+          <a href="/projects" aria-current="page" data-i18n="nav.projects">Projects</a>
+          <a href="/approach" data-i18n="nav.approach">About</a>
+          <a href="/history" data-i18n="nav.history">History</a>
+          <a href="/contact" data-i18n="nav.contact">Contact</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
@@ -58,70 +58,18 @@
   </header>
 
   <main>
-    <div class="container">
-      <p class="page-eyebrow enter" style="--d:0ms" data-i18n="projects.eyebrow">01 · Projects</p>
-      <h1 class="page-heading enter" style="--d:70ms" data-i18n="projects.heading">Selected Projects.</h1>
+    <div class="container proj-center">
+      <div class="proj-single enter" style="--d:0ms" data-proj-cycle>
+        <div class="proj-stage" id="proj-stage" aria-live="polite">
+          <p class="proj-platform" id="proj-platform">Roblox</p>
+          <h1 class="proj-title" id="proj-title">Aegis Anti-Cheat</h1>
+          <p class="proj-desc" id="proj-desc"></p>
+          <p class="proj-stack" id="proj-stack"></p>
+        </div>
 
-      <div class="projects-grid">
-        <article class="project-card enter" style="--d:130ms" data-project="p1" role="button" tabindex="0">
-          <div class="pc-head">
-            <span class="pc-num">01</span>
-            <span class="pc-type" data-i18n="p1.type">Roblox · Anti-Cheat</span>
-          </div>
-          <h2 class="pc-title">Aegis Anti-Cheat</h2>
-          <p class="pc-desc" data-i18n="p1.desc">
-            Server-side Roblox anti-cheat built to catch exploits and client tampering.
-          </p>
-          <div class="pc-foot">
-            <div class="pc-tags"><span>Luau</span><span>Anti-Cheat</span><span>Roblox Studio</span></div>
-            <span class="pc-more" data-i18n="projects.more">Details →</span>
-          </div>
-        </article>
-
-        <article class="project-card enter" style="--d:190ms" data-project="p2" role="button" tabindex="0">
-          <div class="pc-head">
-            <span class="pc-num">02</span>
-            <span class="pc-type" data-i18n="p2.type">Roblox · Admin Panel</span>
-          </div>
-          <h2 class="pc-title">Syntax Admin Panel</h2>
-          <p class="pc-desc" data-i18n="p2.desc">
-            In-game admin panel bringing bans, kicks, and staff logs into one place.
-          </p>
-          <div class="pc-foot">
-            <div class="pc-tags"><span>Luau</span><span>GUI</span><span>Command Parser</span></div>
-            <span class="pc-more" data-i18n="projects.more">Details →</span>
-          </div>
-        </article>
-
-        <article class="project-card enter" style="--d:250ms" data-project="p3" role="button" tabindex="0">
-          <div class="pc-head">
-            <span class="pc-num">03</span>
-            <span class="pc-type" data-i18n="p3.type">Discord · Security</span>
-          </div>
-          <h2 class="pc-title">Process Guard Bot</h2>
-          <p class="pc-desc" data-i18n="p3.desc">
-            Discord security bot that restores deleted channels/roles and blocks raids.
-          </p>
-          <div class="pc-foot">
-            <div class="pc-tags"><span>Node.js</span><span>Discord.js</span><span>Audit Log</span></div>
-            <span class="pc-more" data-i18n="projects.more">Details →</span>
-          </div>
-        </article>
-
-        <article class="project-card enter" style="--d:310ms" data-project="p4" role="button" tabindex="0">
-          <div class="pc-head">
-            <span class="pc-num">04</span>
-            <span class="pc-type" data-i18n="p4.type">Discord · Management</span>
-          </div>
-          <h2 class="pc-title">Departman Bot</h2>
-          <p class="pc-desc" data-i18n="p4.desc">
-            Clean Discord bot for tracking staff shifts and handling support tickets.
-          </p>
-          <div class="pc-foot">
-            <div class="pc-tags"><span>Node.js</span><span>Discord.js</span><span>JSON</span></div>
-            <span class="pc-more" data-i18n="projects.more">Details →</span>
-          </div>
-        </article>
+        <div class="proj-progress" aria-hidden="true">
+          <span class="proj-progress-fill" id="proj-progress-fill"></span>
+        </div>
       </div>
     </div>
   </main>
@@ -134,6 +82,6 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/site.js?v=6"></script>
+  <script src="/assets/site.js?v=21"></script>
 </body>
 </html>

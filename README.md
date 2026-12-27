@@ -1,19 +1,24 @@
-# luau.info — Syntaxsovereign Portfolio (v5 Production)
+# luau.info — Syntaxsovereign Portfolio
 
-`syntaxsovereign` (duce) için hazırlanmış, çok sayfalı, transparan animasyonlu siyah-beyaz portfolyo.
+`syntaxsovereign` (duce) için hazırlanmış, çok sayfalı, siyah-beyaz portfolyo.
 
 ## Yayına Alınacak Dosyalar
 
 ```
-index.html
-projects.html
-approach.html
-history.html
-contact.html
+index.html          (/)
+projects.html       (/projects)
+approach.html       (/approach)
+history.html        (/history)
+contact.html        (/contact)
+404.html
 assets/site.css
 assets/site.js
+assets/favicon.svg
+assets/apple-touch-icon.png
+assets/track.mp3
 og.png
 CNAME
+.nojekyll
 robots.txt
 sitemap.xml
 ```
@@ -25,4 +30,4 @@ sitemap.xml
 
 ## Yayınlama
 
-Build adımı gerektirmez. Yukarıdaki dosyaları **Cloudflare Pages**, **Vercel**, **Netlify** veya **GitHub Pages** kök dizinine yükleyip `luau.info` alan adını bağlayın.
+Build adımı gerektirmez. `github-upload/` içindeki dosyaları **GitHub Pages**, **Cloudflare Pages** veya **Netlify** kök dizinine yükleyip `luau.info` alan adını bağlayın.

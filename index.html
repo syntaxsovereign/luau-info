@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#020203" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://luau.info/" />
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="luau.info" />
@@ -47,8 +47,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/site.css?v=6" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css?v=21" />
   <script>try{if(sessionStorage.getItem("luau_entered")==="1")document.documentElement.classList.add("enter-skip")}catch(_){}</script>
   <noscript><style>#enter-screen{display:none!important}</style></noscript>
 </head>
@@ -59,13 +59,13 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="./index.html" data-id="brand">luau<span>.info</span></a>
+      <a class="brand" href="/" data-id="brand">luau<span>.info</span></a>
       <div class="nav-right">
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href="./projects.html" data-i18n="nav.projects">Projects</a>
-          <a href="./approach.html" data-i18n="nav.approach">About</a>
-          <a href="./history.html" data-i18n="nav.history">History</a>
-          <a href="./contact.html" data-i18n="nav.contact">Contact</a>
+          <a href="/projects" data-i18n="nav.projects">Projects</a>
+          <a href="/approach" data-i18n="nav.approach">About</a>
+          <a href="/history" data-i18n="nav.history">History</a>
+          <a href="/contact" data-i18n="nav.contact">Contact</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
@@ -77,27 +77,25 @@
   </header>
 
   <main>
-    <div class="container hero-center">
-      <p class="hero-kicker enter" style="--d:0ms" data-i18n="hero.kicker">Game &amp; Server Administrator · 2021–2026</p>
-      <h1 class="hero-title enter" style="--d:80ms">
+    <div class="container hero-center hero-home">
+      <h1 class="hero-title enter" style="--d:0ms">
         <span class="hero-title-text" data-id="name">Syntaxsovereign</span>
         <svg class="hero-verified" viewBox="0 0 24 24" role="img" aria-label="Verified">
           <path fill="#ffffff" d="M12 2a2.5 2.5 0 0 1 2.02 1.03l.74 1.01a2.5 2.5 0 0 0 2.02 1.02l1.25.02a2.5 2.5 0 0 1 2.45 2.45l.02 1.25a2.5 2.5 0 0 0 1.02 2.02l1.01.74a2.5 2.5 0 0 1 0 4.04l-1.01.74a2.5 2.5 0 0 0-1.02 2.02l-.02 1.25a2.5 2.5 0 0 1-2.45 2.45l-1.25.02a2.5 2.5 0 0 0-2.02 1.02l-.74 1.01a2.5 2.5 0 0 1-4.04 0l-.74-1.01a2.5 2.5 0 0 0-2.02-1.02l-1.25-.02a2.5 2.5 0 0 1-2.45-2.45l-.02-1.25a2.5 2.5 0 0 0-1.02-2.02l-1.01-.74a2.5 2.5 0 0 1 0-4.04l1.01-.74a2.5 2.5 0 0 0 1.02-2.02l.02-1.25a2.5 2.5 0 0 1 2.45-2.45l1.25-.02a2.5 2.5 0 0 0 2.02-1.02l.74-1.01A2.5 2.5 0 0 1 12 2z"/>
           <path fill="#020203" d="M10.4 16.4a1.05 1.05 0 0 1-.75-.31l-2.65-2.65a1.06 1.06 0 1 1 1.5-1.5l1.9 1.9 4.85-4.85a1.06 1.06 0 0 1 1.5 1.5l-5.6 5.6a1.05 1.05 0 0 1-.75.31z"/>
         </svg>
       </h1>
-      <p class="hero-lead enter" style="--d:160ms" data-i18n="hero.lead">
+      <p class="hero-lead enter" style="--d:80ms" data-i18n="hero.lead">
         Writing server-side Luau anti-cheat systems for Roblox since 2021.
       </p>
-      <div class="hero-actions enter" style="--d:240ms">
-        <a class="btn-white" href="./projects.html" data-i18n="hero.cta">Projects</a>
-        <a class="text-cta" href="./contact.html" data-i18n="hero.secondary">Contact →</a>
+      <div class="hero-actions enter" style="--d:160ms">
+        <a class="btn-white" href="/projects" data-i18n="hero.cta">Projects</a>
+        <a class="text-cta" href="/contact" data-i18n="hero.secondary">Contact →</a>
       </div>
-      <p class="hero-quote enter" style="--d:320ms">𝕭 𝖑 𝖊 𝖘 𝖘 𝖊 𝖉</p>
     </div>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/site.js?v=6"></script>
+  <script src="/assets/site.js?v=21"></script>
 </body>
 </html>

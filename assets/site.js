@@ -28,31 +28,28 @@
       "copied": "Kopyalandı:",
 
       "home.title": "luau.info — Syntaxsovereign",
-      "hero.kicker": "Game & Server Administrator · 2021–2026",
       "hero.lead": "2021'den beri Roblox için Luau anti-cheat sistemleri yazıyorum.",
       "hero.verified": "Doğrulanmış",
       "hero.cta": "Projeler",
       "hero.secondary": "İletişim →",
 
       "projects.title": "Projeler — luau.info",
-      "projects.eyebrow": "01 · Projeler",
       "projects.heading": "Seçili Projeler.",
       "projects.more": "İncele →",
       "drawer.close": "Kapat",
       "drawer.problem": "Sorun",
       "drawer.approach": "Yaklaşım",
       "drawer.stack": "Araçlar",
-      "p1.type": "Roblox · Anti-Cheat",
+      "p1.type": "Roblox",
       "p1.desc": "Sunucu tarafında çalışan, hile ve exploit denemelerini engelleyen Roblox koruma sistemi.",
-      "p2.type": "Roblox · Admin Paneli",
+      "p2.type": "Roblox",
       "p2.desc": "Yasaklama, kick ve yetkili loglarını tek panelde toplayan oyun içi yönetim sistemi.",
-      "p3.type": "Discord · Güvenlik",
+      "p3.type": "Discord",
       "p3.desc": "Silinen kanal ve rolleri otomatik geri yükleyen, raid engellemeli Discord güvenlik botu.",
-      "p4.type": "Discord · Yönetim",
+      "p4.type": "Discord",
       "p4.desc": "Yetkili mesai sürelerini ve ticket süreçlerini düzenleyen sade Discord yönetim botu.",
 
       "approach.title": "Hakkımda — luau.info",
-      "approach.eyebrow": "02 · Hakkımda",
       "approach.manifesto": "Karmaşık değil, gerçekten çalışan sistemler.",
       "approach.sub": "2021’den beri Roblox geliştirme tarafında ağırlıklı olarak anti-cheat ve scripting üzerine çalışıyorum. Kodlamanın yanında web siteleri yapıyor, Grand Alfheim ve Beşiktaş sunucularında aktif moderatörlük yapıyorum.",
       "approach.stack": "Luau · Anti-Cheat · Exploit Analizi · Rojo · GitHub · HTML / CSS / JS · React · Node.js · Discord.js",
@@ -64,7 +61,6 @@
       "pil3.desc": "Aktif oyun topluluklarında moderasyon ve yetkili düzeni.",
 
       "history.title": "Geçmiş — luau.info",
-      "history.eyebrow": "03 · Geçmiş",
       "history.heading": "Görev Geçmişi.",
       "h.col.org": "Sunucu",
       "h.col.role": "Rol",
@@ -78,7 +74,6 @@
       "h.past": "Geçmiş",
 
       "contact.title": "İletişim — luau.info",
-      "contact.eyebrow": "04 · İletişim",
       "contact.heading": "İletişim.",
       "copy.email": "E-postayı kopyala",
       "copy.discord": "Discord: syntaxsovereign",
@@ -107,31 +102,28 @@
       "copied": "Copied:",
 
       "home.title": "luau.info — Syntaxsovereign",
-      "hero.kicker": "Game & Server Administrator · 2021–2026",
       "hero.lead": "Writing server-side Luau anti-cheat systems for Roblox since 2021.",
       "hero.verified": "Verified",
       "hero.cta": "Projects",
       "hero.secondary": "Contact →",
 
       "projects.title": "Projects — luau.info",
-      "projects.eyebrow": "01 · Projects",
       "projects.heading": "Selected Projects.",
       "projects.more": "Details →",
       "drawer.close": "Close",
       "drawer.problem": "Problem",
       "drawer.approach": "Approach",
       "drawer.stack": "Stack",
-      "p1.type": "Roblox · Anti-Cheat",
+      "p1.type": "Roblox",
       "p1.desc": "Server-side Roblox anti-cheat built to catch exploits and client tampering.",
-      "p2.type": "Roblox · Admin Panel",
+      "p2.type": "Roblox",
       "p2.desc": "In-game admin panel bringing bans, kicks, and staff logs into one place.",
-      "p3.type": "Discord · Security",
+      "p3.type": "Discord",
       "p3.desc": "Discord security bot that restores deleted channels/roles and blocks raids.",
-      "p4.type": "Discord · Management",
+      "p4.type": "Discord",
       "p4.desc": "Clean Discord bot for tracking staff shifts and handling support tickets.",
 
       "approach.title": "About — luau.info",
-      "approach.eyebrow": "02 · About",
       "approach.manifesto": "Simple systems that actually hold up.",
       "approach.sub": "I've been working in Roblox development since 2021, mostly focused on anti-cheat and scripting. Alongside coding, I build websites and actively moderate Grand Alfheim and Beşiktaş.",
       "approach.stack": "Luau · Anti-Cheat · Exploit Analysis · Rojo · GitHub · HTML / CSS / JS · React · Node.js · Discord.js",
@@ -143,7 +135,6 @@
       "pil3.desc": "Active moderation and staff coordination across game communities.",
 
       "history.title": "History — luau.info",
-      "history.eyebrow": "03 · History",
       "history.heading": "Server History.",
       "h.col.org": "Server",
       "h.col.role": "Role",
@@ -157,7 +148,6 @@
       "h.past": "Past",
 
       "contact.title": "Contact — luau.info",
-      "contact.eyebrow": "04 · Contact",
       "contact.heading": "Get in Touch.",
       "copy.email": "Copy email",
       "copy.discord": "Discord: syntaxsovereign",
@@ -202,11 +192,11 @@
       stack: ["Luau", "Anti-Cheat", "Roblox Studio", "Exploit Analysis"],
       tr: {
         problem: "İstemci tarafına güvenen oyunlarda hız, uçma ve remote suistimalleri oyun deneyimini kısa sürede bozuyordu.",
-        approach: "Hareket, zamanlama ve remote isteklerini tamamen sunucu tarafında doğrulayan hafif bir kontrol yapısı kuruldu; hatalı pozitifleri en aza indirmek için eşikli uyarı ve kayıt mantığı eklendi."
+        approach: "Hareket, zamanlama ve remote isteklerini tamamen sunucu tarafında doğrulayan hafif bir Luau koruma katmanı kuruldu. Hatalı pozitifleri en aza indirmek için eşikli uyarı, otomatik kayıt ve istemci manipülasyon tespiti tek yapıda birleştirildi."
       },
       en: {
         problem: "Games relying on client checks quickly break down under speed, fly, and remote-event abuse.",
-        approach: "Built a lightweight server-side validation layer checking movement, timing, and remote calls with thresholded flags and logging to keep false positives low."
+        approach: "Built a lightweight server-side Luau validation layer verifying movement, timing, and remote calls against server authority. Combined thresholded flags, tamper detection, and clean logging to catch exploits while keeping false positives low."
       }
     },
     p2: {
@@ -217,11 +207,11 @@
       stack: ["Luau", "GUI", "Command Parser", "Moderation"],
       tr: {
         problem: "Dağınık sohbet komutları yetkili ekibinin hızlı müdahale etmesini ve geçmiş işlemleri takip etmesini zorlaştırıyordu.",
-        approach: "Ban, kick ve temel yetkili işlemlerini tek bir arayüzde toplayan, yetki seviyesine göre filtrelenen ve yapılan her işlemi kaydeden sade bir panel geliştirildi."
+        approach: "Ban, kick ve temel yetkili işlemlerini tek bir sade arayüzde toplayan oyun içi yönetim paneli geliştirildi. Rol tabanlı yetki kontrolü, tutarlı komut ayrıştırıcı ve otomatik işlem kayıtları ile ekip içi müdahale süreci düzenli hâle getirildi."
       },
       en: {
         problem: "Scattered chat commands slowed down moderation and made tracking past staff actions unreliable.",
-        approach: "Created a clean in-game panel consolidating bans, kicks, and staff logs behind role-based permission checks and a predictable command parser."
+        approach: "Created a clean in-game management panel consolidating bans, kicks, and moderation workflows in one interface. Backed by role-based permission checks, a predictable command parser, and structured staff action logs for reliable auditing."
       }
     },
     p3: {
@@ -232,11 +222,11 @@
       stack: ["Node.js", "Discord.js", "Audit Log"],
       tr: {
         problem: "Yetkili hesaplarının ele geçirilmesi veya toplu silme girişimleri Discord sunucularında kanal ve rol kaybına yol açıyordu.",
-        approach: "Audit Log olaylarını dinleyerek izinsiz kanal/rol silme denemelerini algılayan, ilgili yapıyı geri yükleyen ve raid davranışlarını engelleyen koruma botu kurgulandı."
+        approach: "Discord Audit Log olaylarını anlık izleyen ve yetkisiz kanal, rol veya izin değişikliklerini yakalayan koruma botu kurgulandı. Toplu silme ile raid girişimlerini durdurur ve silinen sunucu yapısını otomatik olarak eski hâline getirir."
       },
       en: {
         problem: "Compromised staff accounts or mass-delete raids could wipe channels and roles across active Discord servers.",
-        approach: "Built an Audit Log driven protection bot that detects unauthorized deletions, restores lost structure, and stops rapid raid patterns."
+        approach: "Built a real-time Audit Log protection bot that monitors unauthorized channel, role, and permission edits across active servers. Automatically blocks rapid raid patterns and restores deleted server structure before damage spreads."
       }
     },
     p4: {
@@ -247,19 +237,15 @@
       stack: ["Node.js", "Discord.js", "JSON"],
       tr: {
         problem: "Aktif topluluklarda yetkili mesai takibi ve destek talepleri manuel yürütüldüğünde karışıklık çıkıyordu.",
-        approach: "Giriş-çıkış mesai kayıtlarını ve ticket kanallarını düzenli biçimde tutan, kurulumu kolay ve hafif bir Discord botu geliştirildi."
+        approach: "Yetkili giriş-çıkış mesai kayıtlarını ve destek ticket süreçlerini tek bot altında toplayan hafif bir Discord yönetim aracı geliştirildi. Yapılandırılmış JSON depolama sayesinde ek veritabanı yükü olmadan kolay kurulum ve düzenli takip sağlar."
       },
       en: {
         problem: "Tracking staff shift hours and support tickets manually becomes messy quickly inside active communities.",
-        approach: "Built a lightweight, easy-to-deploy Discord bot that organizes shift logs and support tickets cleanly in structured JSON storage."
+        approach: "Built a lightweight Discord operations bot combining shift check-in tracking and organized support ticket channels in one tool. Uses structured JSON storage for zero-overhead deployment and clean, readable staff history."
       }
     }
   };
 
-  /* ============================================================
-     TRANSPARENT ANIMATED MONOCHROME SILK WAVES + SOFT LIGHT ORBS
-     (zero stars — fully transparent canvas over deep black)
-     ============================================================ */
   let ambientFirstFrame = false;
   let gatePaused = false;
   let resumeAmbient = null;
@@ -273,101 +259,53 @@
     let w = 0, h = 0;
     let mx = 0.5, my = 0.45, tx = 0.5, ty = 0.45;
     let rafId = null;
-    let ribbonGrads = [];
 
-    // Pre-render soft monochrome orb once (avoids radial gradient allocation per frame)
-    const orbSprite = document.createElement("canvas");
-    orbSprite.width = 192;
-    orbSprite.height = 192;
-    const octx = orbSprite.getContext("2d");
-    const og = octx.createRadialGradient(96, 96, 0, 96, 96, 96);
-    og.addColorStop(0, "rgba(255, 255, 255, 1)");
-    og.addColorStop(0.45, "rgba(220, 220, 230, 0.35)");
-    og.addColorStop(1, "rgba(255, 255, 255, 0)");
-    octx.fillStyle = og;
-    octx.fillRect(0, 0, 192, 192);
+    const mistSprite = document.createElement("canvas");
+    mistSprite.width = 256;
+    mistSprite.height = 256;
+    const mctx = mistSprite.getContext("2d");
+    const mg = mctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    mg.addColorStop(0, "rgba(255, 255, 255, 1)");
+    mg.addColorStop(0.32, "rgba(218, 218, 228, 0.34)");
+    mg.addColorStop(0.66, "rgba(180, 180, 192, 0.07)");
+    mg.addColorStop(1, "rgba(2, 2, 3, 0)");
+    mctx.fillStyle = mg;
+    mctx.fillRect(0, 0, 256, 256);
 
-    const orbs = [
-      { bx: 0.22, by: 0.25, rx: 0.14, ry: 0.1, rad: 0.38, spd: 0.00022, ph: 0.0, a: 0.08 },
-      { bx: 0.78, by: 0.34, rx: 0.12, ry: 0.13, rad: 0.34, spd: 0.00018, ph: 2.1, a: 0.068 },
-      { bx: 0.5, by: 0.76, rx: 0.18, ry: 0.08, rad: 0.4, spd: 0.00015, ph: 4.2, a: 0.056 }
+    const bands = [
+      { x: 0.2, y: 0.28, rx: 0.16, ry: 0.12, rw: 0.56, rh: 0.34, spd: 0.00038, ph: 0.2, a: 0.19 },
+      { x: 0.8, y: 0.68, rx: 0.15, ry: 0.13, rw: 0.52, rh: 0.32, spd: 0.00031, ph: 2.3, a: 0.15 },
+      { x: 0.48, y: 0.14, rx: 0.2, ry: 0.09, rw: 0.46, rh: 0.26, spd: 0.00044, ph: 4.1, a: 0.16 }
     ];
-
-    const ribbons = [
-      { yFrac: 0.36, amp: 24, freq: 0.0044, spd: 0.00042, lw: 0.85, a: 0.095, ph: 0.0 },
-      { yFrac: 0.45, amp: 30, freq: 0.0036, spd: 0.00033, lw: 0.75, a: 0.068, ph: 1.4 },
-      { yFrac: 0.55, amp: 22, freq: 0.005, spd: 0.0005, lw: 0.8, a: 0.078, ph: 2.8 },
-      { yFrac: 0.65, amp: 26, freq: 0.0032, spd: 0.00028, lw: 0.7, a: 0.058, ph: 4.1 },
-      { yFrac: 0.73, amp: 20, freq: 0.0042, spd: 0.00038, lw: 0.65, a: 0.048, ph: 5.3 }
-    ];
-
-    function buildGrads() {
-      ribbonGrads = ribbons.map((b) => {
-        const grad = ctx.createLinearGradient(0, 0, w, 0);
-        grad.addColorStop(0, "rgba(255, 255, 255, 0)");
-        grad.addColorStop(0.28, `rgba(255, 255, 255, ${b.a})`);
-        grad.addColorStop(0.5, `rgba(255, 255, 255, ${(b.a * 1.45).toFixed(3)})`);
-        grad.addColorStop(0.72, `rgba(255, 255, 255, ${b.a})`);
-        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
-        return grad;
-      });
-    }
 
     function resize() {
-      // Soft ambient waves/orbs render at 0.45x resolution (5x fewer pixels, silkier look!)
       const scale = 0.45;
       w = Math.max(320, Math.floor(window.innerWidth * scale));
       h = Math.max(200, Math.floor(window.innerHeight * scale));
       canvas.width = w;
       canvas.height = h;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      buildGrads();
     }
 
     function frame(now) {
-      // Uncapped native display refresh rate (60 / 120 / 144 / 240Hz — no artificial 30fps limiter)
       mx += (tx - mx) * 0.06;
       my += (ty - my) * 0.06;
 
-      // Always keep canvas background completely transparent
       ctx.clearRect(0, 0, w, h);
 
-      const minDim = Math.max(w, h);
-
-      // 1. Soft translucent monochrome light orbs (cached sprite drawImage)
-      for (let i = 0; i < orbs.length; i++) {
-        const o = orbs[i];
-        const t = REDUCED_MOTION.matches ? 0 : now * o.spd;
-        const cx = w * (o.bx + Math.sin(t + o.ph) * o.rx) + (mx - 0.5) * 18;
-        const cy = h * (o.by + Math.cos(t * 0.85 + o.ph) * o.ry) + (my - 0.5) * 14;
-        const r = minDim * o.rad;
-        ctx.globalAlpha = o.a;
-        ctx.drawImage(orbSprite, cx - r, cy - r, r * 2, r * 2);
-      }
-
-      // 2. Flowing translucent silver wave ribbons (cached gradients, zero allocations)
-      ctx.globalAlpha = 1;
-      const step = Math.max(18, Math.floor(w / 32));
-      for (let r = 0; r < ribbons.length; r++) {
-        const b = ribbons[r];
+      const maxDim = Math.max(w, h);
+      for (let i = 0; i < bands.length; i++) {
+        const b = bands[i];
         const t = REDUCED_MOTION.matches ? 0 : now * b.spd;
-        const baseY = h * b.yFrac + (my - 0.5) * 10;
-
-        ctx.strokeStyle = ribbonGrads[r];
-        ctx.lineWidth = b.lw;
-        ctx.beginPath();
-
-        for (let x = -step; x <= w + step; x += step) {
-          const wave =
-            Math.sin(x * b.freq + t + b.ph) * b.amp +
-            Math.cos(x * b.freq * 0.52 - t * 0.7 + b.ph) * (b.amp * 0.42);
-          const y = baseY + wave;
-          if (x === -step) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
+        const bx = w * (b.x + Math.sin(t + b.ph) * b.rx) + (mx - 0.5) * 32;
+        const by = h * (b.y + Math.cos(t * 0.82 + b.ph * 0.6) * b.ry) + (my - 0.5) * 20;
+        const rw = maxDim * b.rw;
+        const rh = maxDim * b.rh;
+        ctx.globalAlpha = b.a;
+        ctx.drawImage(mistSprite, bx - rw, by - rh, rw * 2, rh * 2);
       }
 
+      ctx.globalAlpha = 1;
       ambientFirstFrame = true;
 
       if (!REDUCED_MOTION.matches && !gatePaused) {
@@ -385,8 +323,8 @@
 
     window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", (e) => {
-      tx = e.clientX / Math.max(w, 1);
-      ty = e.clientY / Math.max(h, 1);
+      tx = e.clientX / Math.max(window.innerWidth, 1);
+      ty = e.clientY / Math.max(window.innerHeight, 1);
     }, { passive: true });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && rafId) { window.cancelAnimationFrame(rafId); rafId = null; }
@@ -408,15 +346,12 @@
     frame(performance.now());
   })();
 
-  /* ============================================================
-     IDENTITY & I18N
-     ============================================================ */
   function readLang() {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "tr" || saved === "en") return saved;
     } catch (_) {}
-    // Default to English unless the browser's primary language preference is Turkish
+
     const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
     return String(langs[0] || "en").toLowerCase().startsWith("tr") ? "tr" : "en";
   }
@@ -429,18 +364,56 @@
   let swapTimer = null;
   let navigating = false;
   const pageCache = new Map();
-  const routeStack = [window.location.href];
+  const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+
+  function normalizeRoute(urlStr) {
+    try {
+      let p = new URL(urlStr, window.location.href).pathname;
+      p = p.replace(/\/index\.html$/i, "/").replace(/\.html$/i, "");
+      if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
+      return p || "/";
+    } catch (_) {
+      return "/";
+    }
+  }
+
+  function cleanAbsUrl(urlStr) {
+    try {
+      const u = new URL(urlStr, window.location.href);
+      if (isHttp && u.origin === window.location.origin) {
+        u.pathname = normalizeRoute(u.href);
+      }
+      return u.href;
+    } catch (_) {
+      return urlStr;
+    }
+  }
+
+  if (isHttp) {
+    const cleanPath = normalizeRoute(window.location.href);
+    if (cleanPath !== window.location.pathname) {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        cleanPath + window.location.search + window.location.hash
+      );
+    }
+  }
+
+  const routeStack = [cleanAbsUrl(window.location.href)];
 
   const ui = (k) => (STRINGS[lang] && STRINGS[lang][k]) || k;
 
-  function pageName(urlStr) {
-    try {
-      const p = new URL(urlStr, window.location.href).pathname;
-      const file = p.split("/").pop();
-      return file || "index.html";
-    } catch (_) {
-      return "index.html";
-    }
+  function syncHeaderForRoute(urlStr) {
+    const current = normalizeRoute(urlStr);
+    const backBtn = ensureHeaderBackButton();
+    if (backBtn) backBtn.hidden = (current === "/");
+
+    document.querySelectorAll(".nav-links a").forEach((a) => {
+      const target = normalizeRoute(a.getAttribute("href") || "");
+      if (target === current) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
   }
 
   function ensureHeaderBackButton() {
@@ -467,18 +440,6 @@
     return btn;
   }
 
-  function syncHeaderForRoute(urlStr) {
-    const current = pageName(urlStr);
-    const backBtn = ensureHeaderBackButton();
-    if (backBtn) backBtn.hidden = (current === "index.html");
-
-    document.querySelectorAll(".nav-links a").forEach((a) => {
-      const target = pageName(a.getAttribute("href") || "");
-      if (target === current) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
-    });
-  }
-
   function applyIdentity() {
     const year = new Date().getFullYear();
     const [a, b] = IDENTITY.domain.split(".");
@@ -491,9 +452,6 @@
     document.querySelectorAll('[data-href-id="robloxUrl"]').forEach((el) => el.setAttribute("href", IDENTITY.robloxUrl));
   }
 
-  /* ============================================================
-     PERSISTENT AUDIO + ENTRY GATE (survives PJAX page switches)
-     ============================================================ */
   const AUDIO_VOL_KEY = "luau_volume";
   const ENTER_SESSION_KEY = "luau_entered";
   const DEFAULT_VOL = 0.45;
@@ -588,9 +546,9 @@
 
     audioEl = document.createElement("audio");
     audioEl.id = "bg-audio";
-    audioEl.src = "./assets/track.mp3";
+    audioEl.src = isHttp ? "/assets/track.mp3" : "./assets/track.mp3";
     audioEl.loop = true;
-    audioEl.preload = "auto";
+    audioEl.preload = "metadata";
     audioEl.volume = 0;
     document.body.appendChild(audioEl);
 
@@ -634,7 +592,6 @@
 
     audioBtn.addEventListener("click", toggleAudioMute);
 
-    // Keyboard shortcut: M toggles mute/unmute (when not typing in a field)
     document.addEventListener("keydown", (e) => {
       if (e.key !== "m" && e.key !== "M") return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -673,7 +630,7 @@
     }
 
     if (hasEnteredSession()) {
-      // Already entered in this session: remove static gate cleanly and keep sound toggle ready
+
       const existingGate = document.getElementById("enter-screen");
       if (existingGate) existingGate.remove();
       document.documentElement.classList.remove("enter-skip");
@@ -700,7 +657,7 @@
   }
 
   function triggerEnterHandoff() {
-    // Elements are already pre-staged at opacity:0 / translateY(14px) under the curtain — zero reflow needed
+
     const els = document.querySelectorAll("main .enter");
     for (let i = 0; i < els.length; i++) {
       els[i].classList.add("is-in");
@@ -747,7 +704,6 @@
     gate.dataset.bound = "1";
     gate.setAttribute("aria-label", ui("enter.aria"));
 
-    // Pre-stage real page .enter items & typewriter DOM while hidden behind curtain (zero layout thrash on click)
     document.body.classList.add("is-enter-handoff");
     document.querySelectorAll("main .enter").forEach((el) => el.classList.remove("is-in", "is-ready"));
     const leadEl = document.querySelector(".hero-lead");
@@ -760,7 +716,7 @@
     let entered = false;
 
     function runReveal() {
-      // Pause canvas & vignette drift cleanly during the exit animation
+
       gatePaused = true;
       document.body.classList.add("is-revealing");
 
@@ -768,27 +724,22 @@
         gate.classList.add("is-leaving");
       });
 
-      // Pure GPU handoff: underlying .enter elements glide up right as halves part
       window.setTimeout(triggerEnterHandoff, 180);
 
-      // Reveal sound control after main curtain clears
       window.setTimeout(() => {
         if (audioCtrl) audioCtrl.classList.add("is-visible");
       }, 540);
 
-      // Start text-only typewriter after transition settles (zero innerHTML mutation mid-exit)
       window.setTimeout(() => {
         startTypewriter(true);
       }, 580);
 
-      // Tear down gate cleanly once split curtain (640ms + 110ms) finishes
       window.setTimeout(() => {
         document.body.classList.remove("is-revealing");
         unlockBodyScroll();
         gate.remove();
       }, 810);
 
-      // Resume canvas 90ms later so first wave redraw never competes with gate removal
       window.setTimeout(() => {
         gatePaused = false;
         if (resumeAmbient) resumeAmbient();
@@ -808,7 +759,6 @@
       entered = true;
       markEnteredSession();
 
-      // Start music directly inside the user gesture with smooth 820ms fade-in
       if (audioEl) {
         isMuted = false;
         audioEl.volume = 0;
@@ -841,10 +791,6 @@
     window.requestAnimationFrame(() => gate.focus({ preventScroll: true }));
   }
 
-  /* ============================================================
-     CUSTOM CURSOR (instant 1:1 tracking — zero lerp lag, 0% idle CPU)
-     Desktop fine-pointer only
-     ============================================================ */
   function initCustomCursor() {
     if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
@@ -913,9 +859,6 @@
     });
   }
 
-  /* ============================================================
-     HERO TYPEWRITER (seamless TR/EN, zero layout shift, PJAX-safe)
-     ============================================================ */
   let twTimer = null;
   let twIndex = 0;
   let twChar = 0;
@@ -986,6 +929,27 @@
     twTimer = window.setTimeout(tick, 40);
   }
 
+  function syncStackMarquee() {
+    const wrap = document.querySelector("[data-stack-marquee]");
+    if (!wrap) return;
+    const raw = ui("approach.stack");
+    const items = raw.split(" · ").map((s) => s.trim()).filter(Boolean);
+    wrap.querySelectorAll("[data-stack-group]").forEach((group) => {
+      group.textContent = "";
+      items.forEach((label) => {
+        const span = document.createElement("span");
+        span.className = "stack-item";
+        span.textContent = label;
+        const sep = document.createElement("span");
+        sep.className = "stack-sep";
+        sep.setAttribute("aria-hidden", "true");
+        sep.textContent = "·";
+        group.appendChild(span);
+        group.appendChild(sep);
+      });
+    });
+  }
+
   function applyLang() {
     document.documentElement.lang = lang;
     const tk = document.body.getAttribute("data-title-key");
@@ -999,6 +963,8 @@
     const verified = document.querySelector(".hero-verified");
     if (verified) verified.setAttribute("aria-label", ui("hero.verified"));
     if (drawerOpenId) renderProjectDrawer(drawerOpenId);
+    syncProjectCycle(true);
+    syncStackMarquee();
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       if (el.classList.contains("hero-lead")) return;
@@ -1015,16 +981,23 @@
 
     syncAudioUI();
     if (document.body.dataset.booted === "1" && !document.getElementById("enter-screen")) {
-      startTypewriter();
+      const fromRoute = document.body.dataset.routeTransition === "1";
+      document.body.dataset.routeTransition = "0";
+      window.clearTimeout(twTimer);
+      const leadNow = document.querySelector(".hero-lead");
+      if (leadNow) {
+        if (fromRoute) {
+          leadNow.innerHTML = '<span class="tw-text"></span><span class="tw-caret" aria-hidden="true"></span>';
+          twTimer = window.setTimeout(() => startTypewriter(true), 460);
+        } else {
+          startTypewriter();
+        }
+      }
     }
   }
 
   function triggerEnter() {
     const els = document.querySelectorAll("main .enter");
-    if (REDUCED_MOTION.matches) {
-      els.forEach((el) => el.classList.add("is-in", "is-ready"));
-      return;
-    }
     els.forEach((el) => el.classList.remove("is-in", "is-ready"));
     void document.body.offsetWidth;
     window.requestAnimationFrame(() => {
@@ -1035,9 +1008,6 @@
     }, 900);
   }
 
-  /* ============================================================
-     ZERO-DROP SEAMLESS PJAX ROUTER (header & stars stay alive)
-     ============================================================ */
   function parsePage(html) {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const nextMain = doc.querySelector("main");
@@ -1050,36 +1020,91 @@
   }
 
   async function loadPageData(absUrl) {
-    if (pageCache.has(absUrl)) return pageCache.get(absUrl);
+    const key = normalizeRoute(absUrl);
+    if (pageCache.has(key)) return pageCache.get(key);
     const res = await fetch(absUrl, { credentials: "same-origin" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const parsed = parsePage(await res.text());
-    pageCache.set(absUrl, parsed);
+    pageCache.set(key, parsed);
     return parsed;
   }
 
   function prefetchAllNav() {
-    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+    if (!isHttp) return;
     const seen = new Set();
-    document.querySelectorAll('a[href^="./"]').forEach((a) => {
-      const abs = new URL(a.getAttribute("href"), window.location.href).href;
-      if (seen.has(abs) || pageCache.has(abs)) return;
-      seen.add(abs);
-      fetch(abs, { credentials: "same-origin" })
+    document.querySelectorAll('a[href]').forEach((a) => {
+      const href = a.getAttribute("href") || "";
+      if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("//") || a.target === "_blank") return;
+      let u;
+      try { u = new URL(href, window.location.href); } catch (_) { return; }
+      if (u.origin !== window.location.origin) return;
+      const key = normalizeRoute(u.href);
+      if (seen.has(key) || pageCache.has(key)) return;
+      seen.add(key);
+      fetch(cleanAbsUrl(u.href), { credentials: "same-origin" })
         .then((r) => (r.ok ? r.text() : null))
-        .then((txt) => { if (txt) pageCache.set(abs, parsePage(txt)); })
+        .then((txt) => { if (txt) pageCache.set(key, parsePage(txt)); })
         .catch(() => {});
     });
   }
 
+  let routeBarEl = null;
+  let routeVeilEl = null;
+  let routeBarTimer = null;
+
+  function ensureRouteChrome() {
+    if (!routeBarEl) {
+      routeBarEl = document.createElement("div");
+      routeBarEl.className = "route-bar";
+      routeBarEl.setAttribute("aria-hidden", "true");
+      document.body.appendChild(routeBarEl);
+    }
+    if (!routeVeilEl) {
+      routeVeilEl = document.createElement("div");
+      routeVeilEl.className = "route-veil";
+      routeVeilEl.setAttribute("aria-hidden", "true");
+      document.body.appendChild(routeVeilEl);
+    }
+  }
+
+  function startRouteChrome() {
+    ensureRouteChrome();
+    window.clearTimeout(routeBarTimer);
+    routeBarEl.style.transition = "none";
+    routeBarEl.classList.remove("is-done", "is-loading");
+    void routeBarEl.offsetWidth;
+    routeBarEl.style.transition = "";
+    routeBarEl.classList.add("is-loading");
+    routeVeilEl.classList.add("is-active");
+  }
+
+  function finishRouteChrome() {
+    if (!routeBarEl || !routeVeilEl) return;
+    routeBarEl.classList.remove("is-loading");
+    routeBarEl.classList.add("is-done");
+    routeVeilEl.classList.remove("is-active");
+    window.clearTimeout(routeBarTimer);
+    routeBarTimer = window.setTimeout(() => {
+      if (routeBarEl) {
+        routeBarEl.style.opacity = "0";
+        window.setTimeout(() => {
+          if (routeBarEl) {
+            routeBarEl.classList.remove("is-done");
+            routeBarEl.style.opacity = "";
+          }
+        }, 280);
+      }
+    }, 220);
+  }
+
   async function navigate(href, options) {
     const opts = options || {};
-    const absUrl = new URL(href, window.location.href).href;
-    if ((!opts.force && absUrl === window.location.href) || navigating) return;
+    const absUrl = cleanAbsUrl(href);
+    const curClean = cleanAbsUrl(window.location.href);
+    if ((!opts.force && absUrl === curClean) || navigating) return;
 
-    // File protocol cannot fetch local HTML reliably; fall back to normal navigation
-    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
-      window.location.href = absUrl;
+    if (!isHttp) {
+      window.location.href = new URL(href, window.location.href).href;
       return;
     }
 
@@ -1089,24 +1114,24 @@
     const main = document.querySelector("main");
     const footer = document.querySelector(".site-footer");
 
+    startRouteChrome();
+
     try {
       const dataPromise = loadPageData(absUrl);
-      const exitPromise = REDUCED_MOTION.matches
-        ? Promise.resolve()
-        : new Promise((resolve) => {
-            if (main) main.classList.add("is-exiting");
-            if (footer) footer.classList.add("is-exiting");
-            window.setTimeout(resolve, 165);
-          });
+      const exitPromise = new Promise((resolve) => {
+        if (main) main.classList.add("is-exiting");
+        if (footer) footer.classList.add("is-exiting");
+        window.setTimeout(resolve, 260);
+      });
 
       const [data] = await Promise.all([dataPromise, exitPromise]);
       if (!data || !data.mainHtml) { window.location.href = absUrl; return; }
 
-      // Update body metadata key
+      await new Promise((resolve) => window.setTimeout(resolve, 70));
+
       if (data.titleKey) document.body.setAttribute("data-title-key", data.titleKey);
       else document.body.removeAttribute("data-title-key");
 
-      // Snap main container cleanly without extra DOMParser work
       if (main) {
         main.style.transition = "none";
         main.innerHTML = data.mainHtml;
@@ -1114,16 +1139,19 @@
         main.style.transition = "";
       }
 
-      // Swap/toggle footer cleanly (home has none, inner pages have it)
       const curFooter = document.querySelector(".site-footer");
+      let activeFooter = null;
       if (data.footerNode && curFooter) {
-        curFooter.style.transition = "none";
         curFooter.innerHTML = data.footerNode.innerHTML;
         curFooter.classList.remove("is-exiting");
-        curFooter.style.transition = "";
+        curFooter.classList.add("is-entering");
+        activeFooter = curFooter;
       } else if (data.footerNode && !curFooter) {
         const toastEl = document.getElementById("toast");
-        document.body.insertBefore(data.footerNode.cloneNode(true), toastEl);
+        const nextF = data.footerNode.cloneNode(true);
+        nextF.classList.add("is-entering");
+        document.body.insertBefore(nextF, toastEl);
+        activeFooter = nextF;
       } else if (!data.footerNode && curFooter) {
         curFooter.remove();
       }
@@ -1136,11 +1164,22 @@
       }
 
       window.scrollTo({ top: 0, behavior: "instant" });
+      document.body.dataset.routeTransition = "1";
       syncHeaderForRoute(absUrl);
       applyIdentity();
       applyLang();
       triggerEnter();
+      if (activeFooter) {
+        void activeFooter.offsetWidth;
+        window.requestAnimationFrame(() => {
+          activeFooter.style.transition = "opacity 460ms cubic-bezier(0.16, 1, 0.3, 1) 120ms";
+          activeFooter.classList.remove("is-entering");
+          window.setTimeout(() => { activeFooter.style.transition = ""; }, 650);
+        });
+      }
+      finishRouteChrome();
     } catch (_) {
+      finishRouteChrome();
       window.location.href = absUrl;
     } finally {
       navigating = false;
@@ -1241,20 +1280,13 @@
       return;
     }
 
-    const re = e.target.closest("[data-replay-enter]");
-    if (re) {
-      e.preventDefault();
-      showEntryGate();
-      return;
-    }
-
     const bb = e.target.closest("[data-back-btn]");
     if (bb) {
       e.preventDefault();
       if (routeStack.length > 1) {
         window.history.back();
       } else {
-        navigate("./index.html");
+        navigate("/");
       }
       return;
     }
@@ -1266,17 +1298,23 @@
       !href ||
       link.target === "_blank" ||
       href.startsWith("mailto:") ||
-      href.startsWith("http") ||
+      href.startsWith("tel:") ||
       href.startsWith("#") ||
       e.metaKey || e.ctrlKey || e.shiftKey || e.altKey
     ) return;
+    try {
+      const targetUrl = new URL(href, window.location.href);
+      if (targetUrl.origin !== window.location.origin) return;
+    } catch (_) {
+      return;
+    }
 
     e.preventDefault();
     navigate(href);
   });
 
   window.addEventListener("popstate", () => {
-    const cur = window.location.href;
+    const cur = cleanAbsUrl(window.location.href);
     if (routeStack.length > 1 && routeStack[routeStack.length - 2] === cur) {
       routeStack.pop();
     } else if (routeStack[routeStack.length - 1] !== cur) {
@@ -1285,9 +1323,118 @@
     navigate(cur, { push: false, force: true });
   });
 
-  /* ============================================================
-     PROJECT DETAIL DRAWER (pure GPU transform + opacity, Escape + focus trap)
-     ============================================================ */
+  const PROJECT_ORDER = ["p1", "p2", "p3", "p4"];
+  const PROJECT_INTERVAL = 5500;
+  let activeProjectIndex = 0;
+  let projCycleRaf = null;
+  let projCycleSwapTimer = null;
+  let projCycleLastTs = 0;
+  let projCycleElapsed = 0;
+  let projCycleHoldUntil = 0;
+  let projCyclePaused = false;
+  let projCycleBoundEl = null;
+
+  function stopProjectCycle() {
+    if (projCycleRaf !== null) {
+      window.cancelAnimationFrame(projCycleRaf);
+      projCycleRaf = null;
+    }
+    window.clearTimeout(projCycleSwapTimer);
+    projCycleSwapTimer = null;
+  }
+
+  function fillProjectStage(stage, id) {
+    const p = PROJECT_DETAILS[id];
+    if (!p || !stage) return;
+    const copy = p[lang] || p.en || p.tr;
+    const plat = stage.querySelector("#proj-platform");
+    const title = stage.querySelector("#proj-title");
+    const desc = stage.querySelector("#proj-desc");
+    const stack = stage.querySelector("#proj-stack");
+    if (plat) plat.textContent = ui(p.typeKey);
+    if (title) title.textContent = p.title;
+    if (desc) desc.textContent = copy.approach;
+    if (stack) stack.textContent = p.stack.join(" · ");
+  }
+
+  function advanceProjectCycle() {
+    const root = document.querySelector("[data-proj-cycle]");
+    const stage = root && root.querySelector("#proj-stage");
+    const fill = root && root.querySelector("#proj-progress-fill");
+    if (!root || !stage) { stopProjectCycle(); return; }
+
+    activeProjectIndex = (activeProjectIndex + 1) % PROJECT_ORDER.length;
+    const nextId = PROJECT_ORDER[activeProjectIndex];
+    if (fill) fill.style.transform = "scaleX(0)";
+    projCycleElapsed = 0;
+
+    stage.classList.add("is-leaving");
+    window.clearTimeout(projCycleSwapTimer);
+    projCycleSwapTimer = window.setTimeout(() => {
+      fillProjectStage(stage, nextId);
+      stage.classList.remove("is-leaving");
+      stage.classList.add("is-entering");
+      void stage.offsetWidth;
+      window.requestAnimationFrame(() => {
+        stage.classList.remove("is-entering");
+      });
+    }, 260);
+  }
+
+  function tickProjectCycle(now) {
+    const root = document.querySelector("[data-proj-cycle]");
+    if (!root) { stopProjectCycle(); return; }
+    const fill = root.querySelector("#proj-progress-fill");
+    const delta = projCycleLastTs ? Math.min(120, now - projCycleLastTs) : 0;
+    projCycleLastTs = now;
+
+    if (!projCyclePaused && !document.hidden && now >= projCycleHoldUntil) {
+      projCycleElapsed += delta;
+      const pct = Math.min(1, projCycleElapsed / PROJECT_INTERVAL);
+      if (fill) fill.style.transform = `scaleX(${pct.toFixed(4)})`;
+      if (projCycleElapsed >= PROJECT_INTERVAL) {
+        advanceProjectCycle();
+      }
+    }
+
+    projCycleRaf = window.requestAnimationFrame(tickProjectCycle);
+  }
+
+  function syncProjectCycle(keepPosition) {
+    const root = document.querySelector("[data-proj-cycle]");
+    if (!root) {
+      stopProjectCycle();
+      projCycleBoundEl = null;
+      return;
+    }
+
+    const stage = root.querySelector("#proj-stage");
+    const fill = root.querySelector("#proj-progress-fill");
+    const isNewMount = projCycleBoundEl !== root;
+
+    if (isNewMount) {
+      projCycleBoundEl = root;
+      activeProjectIndex = 0;
+      projCycleElapsed = 0;
+      projCycleHoldUntil = performance.now() + 900;
+      projCyclePaused = false;
+      projCycleLastTs = 0;
+      if (fill) fill.style.transform = "scaleX(0)";
+      root.addEventListener("pointerenter", () => { projCyclePaused = true; });
+      root.addEventListener("pointerleave", () => { projCyclePaused = false; projCycleLastTs = 0; });
+    } else if (!keepPosition) {
+      projCycleElapsed = 0;
+      if (fill) fill.style.transform = "scaleX(0)";
+    }
+
+    fillProjectStage(stage, PROJECT_ORDER[activeProjectIndex]);
+
+    if (projCycleRaf === null) {
+      projCycleLastTs = 0;
+      projCycleRaf = window.requestAnimationFrame(tickProjectCycle);
+    }
+  }
+
   let drawerBackdrop = null;
   let drawerEl = null;
   let drawerLastFocus = null;
@@ -1335,7 +1482,7 @@
     const p = PROJECT_DETAILS[id];
     if (!p || !drawerEl) return;
     const copy = p[lang] || p.tr;
-    drawerEl.querySelector(".drawer-meta").textContent = `${p.num} · ${ui(p.typeKey)}`;
+    drawerEl.querySelector(".drawer-meta").textContent = ui(p.typeKey);
     drawerEl.querySelector(".drawer-close").textContent = ui("drawer.close");
     drawerEl.querySelector(".drawer-title").textContent = p.title;
     drawerEl.querySelector(".drawer-summary").textContent = ui(p.summaryKey);
@@ -1404,11 +1551,10 @@
     }
   });
 
-  // Boot
   syncHeaderForRoute(window.location.href);
   applyIdentity();
   applyLang();
-  pageCache.set(window.location.href, parsePage(document.documentElement.outerHTML));
+  pageCache.set(normalizeRoute(window.location.href), parsePage(document.documentElement.outerHTML));
   initAudioAndGate();
   initCustomCursor();
   document.body.dataset.booted = "1";
