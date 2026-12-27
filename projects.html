@@ -1,23 +1,40 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projeler — luau.info</title>
-  <meta name="description" content="Syntaxsovereign — Roblox Luau anti-cheat, admin paneli ve Discord bot projeleri." />
+  <title>Projects — luau.info</title>
+  <meta name="description" content="Syntaxsovereign — Roblox Luau anti-cheat, admin panel, and Discord bot projects." />
   <meta name="theme-color" content="#020203" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://luau.info/projects.html" />
-  <meta property="og:title" content="Projeler — luau.info" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="luau.info" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://luau.info/projects.html" />
+  <meta property="og:title" content="Projects — luau.info" />
+  <meta property="og:description" content="Roblox Luau anti-cheat, admin panel, and Discord bot projects by Syntaxsovereign." />
   <meta property="og:image" content="https://luau.info/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='8' fill='%23020203'/%3E%3Cpath d='M11 9.5H13.8V19.6H21.2V22.5H11V9.5Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <meta name="twitter:title" content="Projects — luau.info" />
+  <meta name="twitter:description" content="Roblox Luau anti-cheat, admin panel, and Discord bot projects by Syntaxsovereign." />
+  <meta name="twitter:image" content="https://luau.info/og.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/site.css" />
+  <link rel="stylesheet" href="./assets/site.css?v=6" />
+  <script>try{if(sessionStorage.getItem("luau_entered")==="1")document.documentElement.classList.add("enter-skip")}catch(_){}</script>
+  <noscript><style>#enter-screen{display:none!important}</style></noscript>
 </head>
 <body data-title-key="projects.title">
+  <div id="enter-screen" class="enter-screen" role="dialog" aria-modal="true" tabindex="0" aria-label="Enter site"><span class="enter-half enter-half-top" aria-hidden="true"></span><span class="enter-half enter-half-bot" aria-hidden="true"></span><div class="enter-mask"><p class="enter-word" aria-label="Blessed">𝕭 𝖑 𝖊 𝖘 𝖘 𝖊 𝖉</p></div></div>
   <canvas id="ambient-bg" aria-hidden="true"></canvas>
   <div class="bg-vignette" aria-hidden="true"></div>
 
@@ -25,16 +42,16 @@
     <div class="container header-inner">
       <a class="brand" href="./index.html" data-id="brand">luau<span>.info</span></a>
       <div class="nav-right">
-        <nav class="nav-links" aria-label="Ana gezinme">
-          <a href="./projects.html" aria-current="page" data-i18n="nav.projects">Projeler</a>
-          <a href="./approach.html" data-i18n="nav.approach">Hakkımda</a>
-          <a href="./history.html" data-i18n="nav.history">Geçmiş</a>
-          <a href="./contact.html" data-i18n="nav.contact">İletişim</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="./projects.html" aria-current="page" data-i18n="nav.projects">Projects</a>
+          <a href="./approach.html" data-i18n="nav.approach">About</a>
+          <a href="./history.html" data-i18n="nav.history">History</a>
+          <a href="./contact.html" data-i18n="nav.contact">Contact</a>
         </nav>
-        <div class="lang-switch" role="group" aria-label="Dil seçimi">
-          <button type="button" class="lang-btn is-active" data-lang="tr" aria-pressed="true">TR</button>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
           <span aria-hidden="true">/</span>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
         </div>
       </div>
     </div>
@@ -42,71 +59,67 @@
 
   <main>
     <div class="container">
-      <p class="page-eyebrow enter" style="--d:0ms" data-i18n="projects.eyebrow">01 · Projeler</p>
-      <h1 class="page-heading enter" style="--d:70ms" data-i18n="projects.heading">Seçili Projeler.</h1>
+      <p class="page-eyebrow enter" style="--d:0ms" data-i18n="projects.eyebrow">01 · Projects</p>
+      <h1 class="page-heading enter" style="--d:70ms" data-i18n="projects.heading">Selected Projects.</h1>
 
       <div class="projects-grid">
-        <article class="project-card enter" style="--d:130ms">
+        <article class="project-card enter" style="--d:130ms" data-project="p1" role="button" tabindex="0">
           <div class="pc-head">
             <span class="pc-num">01</span>
             <span class="pc-type" data-i18n="p1.type">Roblox · Anti-Cheat</span>
           </div>
           <h2 class="pc-title">Aegis Anti-Cheat</h2>
           <p class="pc-desc" data-i18n="p1.desc">
-            Sunucu tarafında çalışan, hile ve exploit denemelerini engelleyen Roblox koruma sistemi.
+            Server-side Roblox anti-cheat built to catch exploits and client tampering.
           </p>
           <div class="pc-foot">
-            <span>Luau</span>
-            <span>Anti-Cheat</span>
-            <span>Roblox Studio</span>
+            <div class="pc-tags"><span>Luau</span><span>Anti-Cheat</span><span>Roblox Studio</span></div>
+            <span class="pc-more" data-i18n="projects.more">Details →</span>
           </div>
         </article>
 
-        <article class="project-card enter" style="--d:190ms">
+        <article class="project-card enter" style="--d:190ms" data-project="p2" role="button" tabindex="0">
           <div class="pc-head">
             <span class="pc-num">02</span>
-            <span class="pc-type" data-i18n="p2.type">Roblox · Admin Paneli</span>
+            <span class="pc-type" data-i18n="p2.type">Roblox · Admin Panel</span>
           </div>
           <h2 class="pc-title">Syntax Admin Panel</h2>
           <p class="pc-desc" data-i18n="p2.desc">
-            Yasaklama, kick ve yetkili loglarını tek panelde toplayan oyun içi yönetim sistemi.
+            In-game admin panel bringing bans, kicks, and staff logs into one place.
           </p>
           <div class="pc-foot">
-            <span>Luau</span>
-            <span>GUI</span>
-            <span>Command Parser</span>
+            <div class="pc-tags"><span>Luau</span><span>GUI</span><span>Command Parser</span></div>
+            <span class="pc-more" data-i18n="projects.more">Details →</span>
           </div>
         </article>
 
-        <article class="project-card enter" style="--d:250ms">
+        <article class="project-card enter" style="--d:250ms" data-project="p3" role="button" tabindex="0">
           <div class="pc-head">
             <span class="pc-num">03</span>
-            <span class="pc-type" data-i18n="p3.type">Discord · Güvenlik</span>
+            <span class="pc-type" data-i18n="p3.type">Discord · Security</span>
           </div>
           <h2 class="pc-title">Process Guard Bot</h2>
           <p class="pc-desc" data-i18n="p3.desc">
-            Silinen kanal ve rolleri otomatik geri yükleyen, raid engellemeli Discord güvenlik botu.
+            Discord security bot that restores deleted channels/roles and blocks raids.
           </p>
           <div class="pc-foot">
-            <span>Node.js</span>
-            <span>Discord.js</span>
-            <span>Audit Log</span>
+            <div class="pc-tags"><span>Node.js</span><span>Discord.js</span><span>Audit Log</span></div>
+            <span class="pc-more" data-i18n="projects.more">Details →</span>
           </div>
         </article>
 
-        <article class="project-card enter" style="--d:310ms">
+        <article class="project-card enter" style="--d:310ms" data-project="p4" role="button" tabindex="0">
           <div class="pc-head">
             <span class="pc-num">04</span>
-            <span class="pc-type" data-i18n="p4.type">Discord · Yönetim</span>
+            <span class="pc-type" data-i18n="p4.type">Discord · Management</span>
           </div>
           <h2 class="pc-title">Departman Bot</h2>
           <p class="pc-desc" data-i18n="p4.desc">
-            Yetkili mesai sürelerini ve ticket süreçlerini düzenleyen sade Discord yönetim botu.
+            Clean Discord bot for tracking staff shifts and handling support tickets.
           </p>
           <div class="pc-foot">
-            <span>Node.js</span>
-            <span>Discord.js</span>
-            <span>JSON</span>
+            <div class="pc-tags"><span>Node.js</span><span>Discord.js</span><span>JSON</span></div>
+            <span class="pc-more" data-i18n="projects.more">Details →</span>
           </div>
         </article>
       </div>
@@ -116,11 +129,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span data-id="copyright">© 2026 Syntaxsovereign (duce) · luau.info</span>
-      <span data-i18n="footer.status">İş tekliflerine açık</span>
+      <span data-i18n="footer.status">Available for work</span>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/site.js"></script>
+  <script src="./assets/site.js?v=6"></script>
 </body>
 </html>

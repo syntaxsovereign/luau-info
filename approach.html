@@ -1,23 +1,40 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hakkımda — luau.info</title>
-  <meta name="description" content="Syntaxsovereign (duce) — 2021'den beri Roblox geliştirme, anti-cheat, web ve moderasyon." />
+  <title>About — luau.info</title>
+  <meta name="description" content="Syntaxsovereign (duce) — Roblox development, anti-cheat systems, web engineering, and server moderation since 2021." />
   <meta name="theme-color" content="#020203" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://luau.info/approach.html" />
-  <meta property="og:title" content="Hakkımda — luau.info" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="luau.info" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://luau.info/approach.html" />
+  <meta property="og:title" content="About — luau.info" />
+  <meta property="og:description" content="Roblox development, anti-cheat systems, web engineering, and server moderation since 2021." />
   <meta property="og:image" content="https://luau.info/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='8' fill='%23020203'/%3E%3Cpath d='M11 9.5H13.8V19.6H21.2V22.5H11V9.5Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <meta name="twitter:title" content="About — luau.info" />
+  <meta name="twitter:description" content="Roblox development, anti-cheat systems, web engineering, and server moderation since 2021." />
+  <meta name="twitter:image" content="https://luau.info/og.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/site.css" />
+  <link rel="stylesheet" href="./assets/site.css?v=6" />
+  <script>try{if(sessionStorage.getItem("luau_entered")==="1")document.documentElement.classList.add("enter-skip")}catch(_){}</script>
+  <noscript><style>#enter-screen{display:none!important}</style></noscript>
 </head>
 <body data-title-key="approach.title">
+  <div id="enter-screen" class="enter-screen" role="dialog" aria-modal="true" tabindex="0" aria-label="Enter site"><span class="enter-half enter-half-top" aria-hidden="true"></span><span class="enter-half enter-half-bot" aria-hidden="true"></span><div class="enter-mask"><p class="enter-word" aria-label="Blessed">𝕭 𝖑 𝖊 𝖘 𝖘 𝖊 𝖉</p></div></div>
   <canvas id="ambient-bg" aria-hidden="true"></canvas>
   <div class="bg-vignette" aria-hidden="true"></div>
 
@@ -25,16 +42,16 @@
     <div class="container header-inner">
       <a class="brand" href="./index.html" data-id="brand">luau<span>.info</span></a>
       <div class="nav-right">
-        <nav class="nav-links" aria-label="Ana gezinme">
-          <a href="./projects.html" data-i18n="nav.projects">Projeler</a>
-          <a href="./approach.html" aria-current="page" data-i18n="nav.approach">Hakkımda</a>
-          <a href="./history.html" data-i18n="nav.history">Geçmiş</a>
-          <a href="./contact.html" data-i18n="nav.contact">İletişim</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="./projects.html" data-i18n="nav.projects">Projects</a>
+          <a href="./approach.html" aria-current="page" data-i18n="nav.approach">About</a>
+          <a href="./history.html" data-i18n="nav.history">History</a>
+          <a href="./contact.html" data-i18n="nav.contact">Contact</a>
         </nav>
-        <div class="lang-switch" role="group" aria-label="Dil seçimi">
-          <button type="button" class="lang-btn is-active" data-lang="tr" aria-pressed="true">TR</button>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
           <span aria-hidden="true">/</span>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
         </div>
       </div>
     </div>
@@ -42,27 +59,45 @@
 
   <main>
     <div class="container approach-center">
-      <p class="page-eyebrow enter" style="--d:0ms" data-i18n="approach.eyebrow">02 · Hakkımda</p>
+      <p class="page-eyebrow enter" style="--d:0ms" data-i18n="approach.eyebrow">02 · About</p>
       <h1 class="manifesto enter" style="--d:80ms" data-i18n="approach.manifesto">
-        Karmaşık değil, gerçekten çalışan sistemler.
+        Simple systems that actually hold up.
       </h1>
       <p class="manifesto-sub enter" style="--d:160ms" data-i18n="approach.sub">
-        2021’den beri Roblox geliştirme tarafında ağırlıklı olarak anti-cheat ve scripting üzerine çalışıyorum. Kodlamanın yanında web siteleri yapıyor, Grand Alfheim ve Beşiktaş sunucularında aktif moderatörlük yapıyorum.
+        I've been working in Roblox development since 2021, mostly focused on anti-cheat and scripting. Alongside coding, I build websites and actively moderate Grand Alfheim and Beşiktaş.
       </p>
       <p class="stack-line enter" style="--d:240ms" data-i18n="approach.stack">
-        Luau · Anti-Cheat · Exploit Analizi · Rojo · GitHub · HTML / CSS / JS · React · Node.js · Discord.js
+        Luau · Anti-Cheat · Exploit Analysis · Rojo · GitHub · HTML / CSS / JS · React · Node.js · Discord.js
       </p>
+
+      <div class="pillars-row enter" style="--d:310ms">
+        <div class="pillar">
+          <span class="pillar-num">01</span>
+          <h2 class="pillar-title" data-i18n="pil1.title">Anti-Cheat</h2>
+          <p class="pillar-desc" data-i18n="pil1.desc">Exploit analysis, client hardening, and server-side validation.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">02</span>
+          <h2 class="pillar-title" data-i18n="pil2.title">Web &amp; Bots</h2>
+          <p class="pillar-desc" data-i18n="pil2.desc">Clean web interfaces, React/Node.js services, and Discord bots.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">03</span>
+          <h2 class="pillar-title" data-i18n="pil3.title">Server Admin</h2>
+          <p class="pillar-desc" data-i18n="pil3.desc">Active moderation and staff coordination across game communities.</p>
+        </div>
+      </div>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <span data-id="copyright">© 2026 Syntaxsovereign (duce) · luau.info</span>
-      <span data-i18n="footer.status">İş tekliflerine açık</span>
+      <span data-i18n="footer.status">Available for work</span>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/site.js"></script>
+  <script src="./assets/site.js?v=6"></script>
 </body>
 </html>

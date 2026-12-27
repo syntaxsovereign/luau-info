@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>luau.info — Syntaxsovereign</title>
-  <meta name="description" content="Syntaxsovereign (duce) — Roblox Luau anti-cheat sistemleri, web geliştirme ve oyun sunucu yönetimi." />
+  <meta name="description" content="Syntaxsovereign (duce) — Roblox Luau anti-cheat systems, web development, and game server administration." />
   <meta name="author" content="Syntaxsovereign" />
   <meta name="theme-color" content="#020203" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://luau.info/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='8' fill='%23020203'/%3E%3Cpath d='M11 9.5H13.8V19.6H21.2V22.5H11V9.5Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="luau.info" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://luau.info/" />
   <meta property="og:title" content="Syntaxsovereign — luau.info" />
-  <meta property="og:description" content="Roblox Luau anti-cheat sistemleri, web geliştirme ve oyun sunucu yönetimi." />
+  <meta property="og:description" content="Roblox Luau anti-cheat systems, web development, and game server administration." />
   <meta property="og:image" content="https://luau.info/og.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
@@ -23,7 +25,7 @@
   <meta property="og:image:alt" content="Syntaxsovereign — luau.info" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Syntaxsovereign — luau.info" />
-  <meta name="twitter:description" content="Roblox Luau anti-cheat sistemleri, web geliştirme ve oyun sunucu yönetimi." />
+  <meta name="twitter:description" content="Roblox Luau anti-cheat systems, web development, and game server administration." />
   <meta name="twitter:image" content="https://luau.info/og.png" />
 
   <script type="application/ld+json">
@@ -46,9 +48,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/site.css" />
+  <link rel="stylesheet" href="./assets/site.css?v=6" />
+  <script>try{if(sessionStorage.getItem("luau_entered")==="1")document.documentElement.classList.add("enter-skip")}catch(_){}</script>
+  <noscript><style>#enter-screen{display:none!important}</style></noscript>
 </head>
 <body data-title-key="home.title">
+  <div id="enter-screen" class="enter-screen" role="dialog" aria-modal="true" tabindex="0" aria-label="Enter site"><span class="enter-half enter-half-top" aria-hidden="true"></span><span class="enter-half enter-half-bot" aria-hidden="true"></span><div class="enter-mask"><p class="enter-word" aria-label="Blessed">𝕭 𝖑 𝖊 𝖘 𝖘 𝖊 𝖉</p></div></div>
   <canvas id="ambient-bg" aria-hidden="true"></canvas>
   <div class="bg-vignette" aria-hidden="true"></div>
 
@@ -56,16 +61,16 @@
     <div class="container header-inner">
       <a class="brand" href="./index.html" data-id="brand">luau<span>.info</span></a>
       <div class="nav-right">
-        <nav class="nav-links" aria-label="Ana gezinme">
-          <a href="./projects.html" data-i18n="nav.projects">Projeler</a>
-          <a href="./approach.html" data-i18n="nav.approach">Hakkımda</a>
-          <a href="./history.html" data-i18n="nav.history">Geçmiş</a>
-          <a href="./contact.html" data-i18n="nav.contact">İletişim</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="./projects.html" data-i18n="nav.projects">Projects</a>
+          <a href="./approach.html" data-i18n="nav.approach">About</a>
+          <a href="./history.html" data-i18n="nav.history">History</a>
+          <a href="./contact.html" data-i18n="nav.contact">Contact</a>
         </nav>
-        <div class="lang-switch" role="group" aria-label="Dil seçimi">
-          <button type="button" class="lang-btn is-active" data-lang="tr" aria-pressed="true">TR</button>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
           <span aria-hidden="true">/</span>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
         </div>
       </div>
     </div>
@@ -76,23 +81,23 @@
       <p class="hero-kicker enter" style="--d:0ms" data-i18n="hero.kicker">Game &amp; Server Administrator · 2021–2026</p>
       <h1 class="hero-title enter" style="--d:80ms">
         <span class="hero-title-text" data-id="name">Syntaxsovereign</span>
-        <svg class="hero-verified" viewBox="0 0 24 24" role="img" aria-label="Doğrulanmış">
+        <svg class="hero-verified" viewBox="0 0 24 24" role="img" aria-label="Verified">
           <path fill="#ffffff" d="M12 2a2.5 2.5 0 0 1 2.02 1.03l.74 1.01a2.5 2.5 0 0 0 2.02 1.02l1.25.02a2.5 2.5 0 0 1 2.45 2.45l.02 1.25a2.5 2.5 0 0 0 1.02 2.02l1.01.74a2.5 2.5 0 0 1 0 4.04l-1.01.74a2.5 2.5 0 0 0-1.02 2.02l-.02 1.25a2.5 2.5 0 0 1-2.45 2.45l-1.25.02a2.5 2.5 0 0 0-2.02 1.02l-.74 1.01a2.5 2.5 0 0 1-4.04 0l-.74-1.01a2.5 2.5 0 0 0-2.02-1.02l-1.25-.02a2.5 2.5 0 0 1-2.45-2.45l-.02-1.25a2.5 2.5 0 0 0-1.02-2.02l-1.01-.74a2.5 2.5 0 0 1 0-4.04l1.01-.74a2.5 2.5 0 0 0 1.02-2.02l.02-1.25a2.5 2.5 0 0 1 2.45-2.45l1.25-.02a2.5 2.5 0 0 0 2.02-1.02l.74-1.01A2.5 2.5 0 0 1 12 2z"/>
           <path fill="#020203" d="M10.4 16.4a1.05 1.05 0 0 1-.75-.31l-2.65-2.65a1.06 1.06 0 1 1 1.5-1.5l1.9 1.9 4.85-4.85a1.06 1.06 0 0 1 1.5 1.5l-5.6 5.6a1.05 1.05 0 0 1-.75.31z"/>
         </svg>
       </h1>
       <p class="hero-lead enter" style="--d:160ms" data-i18n="hero.lead">
-        2021'den beri Roblox için Luau anti-cheat sistemleri yazıyorum.
+        Writing server-side Luau anti-cheat systems for Roblox since 2021.
       </p>
       <div class="hero-actions enter" style="--d:240ms">
-        <a class="btn-white" href="./projects.html" data-i18n="hero.cta">Projeler</a>
-        <a class="text-cta" href="./contact.html" data-i18n="hero.secondary">İletişim →</a>
+        <a class="btn-white" href="./projects.html" data-i18n="hero.cta">Projects</a>
+        <a class="text-cta" href="./contact.html" data-i18n="hero.secondary">Contact →</a>
       </div>
       <p class="hero-quote enter" style="--d:320ms">𝕭 𝖑 𝖊 𝖘 𝖘 𝖊 𝖉</p>
     </div>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/site.js"></script>
+  <script src="./assets/site.js?v=6"></script>
 </body>
 </html>
