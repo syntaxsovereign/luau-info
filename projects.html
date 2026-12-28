@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=21" />
+  <link rel="stylesheet" href="/assets/site.css?v=30" />
   <script>try{if(sessionStorage.getItem("luau_entered")==="1")document.documentElement.classList.add("enter-skip")}catch(_){}</script>
   <noscript><style>#enter-screen{display:none!important}</style></noscript>
 </head>
@@ -61,14 +61,28 @@
     <div class="container proj-center">
       <div class="proj-single enter" style="--d:0ms" data-proj-cycle>
         <div class="proj-stage" id="proj-stage" aria-live="polite">
-          <p class="proj-platform" id="proj-platform">Roblox</p>
-          <h1 class="proj-title" id="proj-title">Aegis Anti-Cheat</h1>
+          <p class="proj-platform" id="proj-platform">Discord</p>
+          <h1 class="proj-title" id="proj-title">Syntax Bot Ecosystem</h1>
           <p class="proj-desc" id="proj-desc"></p>
           <p class="proj-stack" id="proj-stack"></p>
+          <div class="proj-peek" id="proj-peek" hidden>
+            <div class="peek-grid">
+              <button type="button" class="peek-side peek-prev" id="peek-prev" aria-label="Previous media"></button>
+              <div class="peek-main" id="peek-main"></div>
+              <button type="button" class="peek-side peek-next" id="peek-next" aria-label="Next media"></button>
+            </div>
+            <p class="peek-caption" id="peek-caption"></p>
+          </div>
         </div>
 
         <div class="proj-progress" aria-hidden="true">
           <span class="proj-progress-fill" id="proj-progress-fill"></span>
+        </div>
+
+        <div class="proj-controls" aria-label="Project navigation">
+          <button type="button" class="proj-arrow" id="proj-prev" aria-label="Previous project">←</button>
+          <div class="proj-dots" id="proj-dots" role="tablist" aria-label="Select project"></div>
+          <button type="button" class="proj-arrow" id="proj-next" aria-label="Next project">→</button>
         </div>
       </div>
     </div>
@@ -82,6 +96,6 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/assets/site.js?v=21"></script>
+  <script src="/assets/site.js?v=30"></script>
 </body>
 </html>

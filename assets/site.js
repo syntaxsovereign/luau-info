@@ -216,17 +216,26 @@
     },
     p3: {
       num: "03",
-      title: "Process Guard Bot",
+      title: "Syntax Bot Ecosystem",
       typeKey: "p3.type",
       summaryKey: "p3.desc",
-      stack: ["Node.js", "Discord.js", "Audit Log"],
+      stack: ["Node.js", "TypeScript", "discord.js v14", "SQLite WAL"],
+      media: [
+        { kind: "video", src: "/assets/media/syntax-bot-demo.mp4", poster: "/assets/media/syntax-bot-poster.jpg", labelTr: "Demo Video", labelEn: "Demo Video", meta: "1080P · 60FPS" },
+        { kind: "image", src: "/assets/media/01-guard-bot-live.png", labelTr: "Guard Bot · Anti-Nuke", labelEn: "Guard Bot · Anti-Nuke", meta: "#guard-log" },
+        { kind: "image", src: "/assets/media/02-activity-shift-live.png", labelTr: "Activity Bot · Mesai Paneli", labelEn: "Activity Bot · Shift Panel", meta: "#shift-panel" },
+        { kind: "image", src: "/assets/media/03-activity-report-live.png", labelTr: "Activity Bot · Haftalık Rapor", labelEn: "Activity Bot · Weekly Report", meta: "#activity-reports" },
+        { kind: "image", src: "/assets/media/04-moderation-cases-live.png", labelTr: "Moderation Bot · Sicil & AutoMod", labelEn: "Moderation Bot · Cases & AutoMod", meta: "#mod-log" },
+        { kind: "image", src: "/assets/media/05-ticket-system-live.png", labelTr: "Moderation Bot · Ticket Sistemi", labelEn: "Moderation Bot · Ticket System", meta: "#create-a-ticket" },
+        { kind: "image", src: "/assets/media/06-ticket-transcript-html.png", labelTr: "HTML Ticket Transcript", labelEn: "HTML Ticket Transcript", meta: "ARCHIVE" }
+      ],
       tr: {
-        problem: "Yetkili hesaplarının ele geçirilmesi veya toplu silme girişimleri Discord sunucularında kanal ve rol kaybına yol açıyordu.",
-        approach: "Discord Audit Log olaylarını anlık izleyen ve yetkisiz kanal, rol veya izin değişikliklerini yakalayan koruma botu kurgulandı. Toplu silme ile raid girişimlerini durdurur ve silinen sunucu yapısını otomatik olarak eski hâline getirir."
+        problem: "Yüksek trafikli sunucularda güvenlik, yetkili takibi ve moderasyonu tek botta toplamak hata ve rate-limit riski yaratıyordu.",
+        approach: "3 izole Node.js process'i (Guard, Activity, Moderation) ve paylaşımlı SQLite WAL veritabanı (9 tablo) ile kurulan üretim seviyesi Discord ekosistemi. Anti-nuke snapshot kurtarma, bellek tamponlu ses/mesaj analitiği, butonlu mesai paneli, 4 kademeli AutoMod, atomik sicil sistemi ve HTML/TXT ticket arşivleme içerir."
       },
       en: {
-        problem: "Compromised staff accounts or mass-delete raids could wipe channels and roles across active Discord servers.",
-        approach: "Built a real-time Audit Log protection bot that monitors unauthorized channel, role, and permission edits across active servers. Automatically blocks rapid raid patterns and restores deleted server structure before damage spreads."
+        problem: "Combining security, staff analytics, and moderation inside one bot created rate-limit contention and single points of failure.",
+        approach: "Engineered as three isolated Node.js processes (Guard, Activity, Moderation) sharing a concurrent SQLite WAL database (9 tables). Delivers anti-nuke snapshot recovery, buffered voice/message analytics, button-driven shift tracking, 4-tier AutoMod, atomic case numbering, and HTML/TXT ticket transcripts."
       }
     },
     p4: {
@@ -251,99 +260,19 @@
   let resumeAmbient = null;
 
   (function initAmbientCanvas() {
-    const canvas = document.getElementById("ambient-bg");
-    if (!canvas) { ambientFirstFrame = true; return; }
-    const ctx = canvas.getContext("2d");
-    if (!ctx) { ambientFirstFrame = true; return; }
-
-    let w = 0, h = 0;
-    let mx = 0.5, my = 0.45, tx = 0.5, ty = 0.45;
-    let rafId = null;
-
-    const mistSprite = document.createElement("canvas");
-    mistSprite.width = 256;
-    mistSprite.height = 256;
-    const mctx = mistSprite.getContext("2d");
-    const mg = mctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-    mg.addColorStop(0, "rgba(255, 255, 255, 1)");
-    mg.addColorStop(0.32, "rgba(218, 218, 228, 0.34)");
-    mg.addColorStop(0.66, "rgba(180, 180, 192, 0.07)");
-    mg.addColorStop(1, "rgba(2, 2, 3, 0)");
-    mctx.fillStyle = mg;
-    mctx.fillRect(0, 0, 256, 256);
-
-    const bands = [
-      { x: 0.2, y: 0.28, rx: 0.16, ry: 0.12, rw: 0.56, rh: 0.34, spd: 0.00038, ph: 0.2, a: 0.19 },
-      { x: 0.8, y: 0.68, rx: 0.15, ry: 0.13, rw: 0.52, rh: 0.32, spd: 0.00031, ph: 2.3, a: 0.15 },
-      { x: 0.48, y: 0.14, rx: 0.2, ry: 0.09, rw: 0.46, rh: 0.26, spd: 0.00044, ph: 4.1, a: 0.16 }
-    ];
-
-    function resize() {
-      const scale = 0.45;
-      w = Math.max(320, Math.floor(window.innerWidth * scale));
-      h = Math.max(200, Math.floor(window.innerHeight * scale));
-      canvas.width = w;
-      canvas.height = h;
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const vig = document.querySelector(".bg-vignette");
+    if (vig && !document.querySelector(".mist-layer")) {
+      const layer = document.createElement("div");
+      layer.className = "mist-layer";
+      layer.setAttribute("aria-hidden", "true");
+      layer.innerHTML =
+        '<span class="mist-band mist-1"></span>' +
+        '<span class="mist-band mist-2"></span>' +
+        '<span class="mist-band mist-3"></span>';
+      vig.parentNode.insertBefore(layer, vig);
     }
-
-    function frame(now) {
-      mx += (tx - mx) * 0.06;
-      my += (ty - my) * 0.06;
-
-      ctx.clearRect(0, 0, w, h);
-
-      const maxDim = Math.max(w, h);
-      for (let i = 0; i < bands.length; i++) {
-        const b = bands[i];
-        const t = REDUCED_MOTION.matches ? 0 : now * b.spd;
-        const bx = w * (b.x + Math.sin(t + b.ph) * b.rx) + (mx - 0.5) * 32;
-        const by = h * (b.y + Math.cos(t * 0.82 + b.ph * 0.6) * b.ry) + (my - 0.5) * 20;
-        const rw = maxDim * b.rw;
-        const rh = maxDim * b.rh;
-        ctx.globalAlpha = b.a;
-        ctx.drawImage(mistSprite, bx - rw, by - rh, rw * 2, rh * 2);
-      }
-
-      ctx.globalAlpha = 1;
-      ambientFirstFrame = true;
-
-      if (!REDUCED_MOTION.matches && !gatePaused) {
-        rafId = window.requestAnimationFrame(frame);
-      } else {
-        rafId = null;
-      }
-    }
-
-    resumeAmbient = () => {
-      if (!REDUCED_MOTION.matches && !gatePaused && !document.hidden && !rafId) {
-        rafId = window.requestAnimationFrame(frame);
-      }
-    };
-
-    window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("pointermove", (e) => {
-      tx = e.clientX / Math.max(window.innerWidth, 1);
-      ty = e.clientY / Math.max(window.innerHeight, 1);
-    }, { passive: true });
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden && rafId) { window.cancelAnimationFrame(rafId); rafId = null; }
-      else if (!document.hidden && !REDUCED_MOTION.matches && !gatePaused && !rafId) { rafId = window.requestAnimationFrame(frame); }
-    });
-    if (REDUCED_MOTION.addEventListener) {
-      REDUCED_MOTION.addEventListener("change", () => {
-        if (REDUCED_MOTION.matches && rafId) {
-          window.cancelAnimationFrame(rafId);
-          rafId = null;
-          frame(0);
-        } else if (!REDUCED_MOTION.matches && !rafId && !document.hidden) {
-          rafId = window.requestAnimationFrame(frame);
-        }
-      });
-    }
-
-    resize();
-    frame(performance.now());
+    ambientFirstFrame = true;
+    resumeAmbient = () => {};
   })();
 
   function readLang() {
@@ -362,8 +291,11 @@
   let lang = readLang();
   let toastTimer = null;
   let swapTimer = null;
-  let navigating = false;
+  let navSeq = 0;
+  let ghostTimer = null;
+  let routeBarDelayTimer = null;
   const pageCache = new Map();
+  const preloadedImages = new Map();
   const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
 
   function normalizeRoute(urlStr) {
@@ -407,12 +339,16 @@
   function syncHeaderForRoute(urlStr) {
     const current = normalizeRoute(urlStr);
     const backBtn = ensureHeaderBackButton();
-    if (backBtn) backBtn.hidden = (current === "/");
+    if (backBtn) {
+      const shouldHide = (current === "/");
+      if (backBtn.hidden !== shouldHide) backBtn.hidden = shouldHide;
+    }
 
     document.querySelectorAll(".nav-links a").forEach((a) => {
       const target = normalizeRoute(a.getAttribute("href") || "");
-      if (target === current) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
+      const isCur = a.getAttribute("aria-current") === "page";
+      if (target === current && !isCur) a.setAttribute("aria-current", "page");
+      else if (target !== current && isCur) a.removeAttribute("aria-current");
     });
   }
 
@@ -440,16 +376,23 @@
     return btn;
   }
 
-  function applyIdentity() {
+  let hasProjectCards = Boolean(document.querySelector(".project-card"));
+
+  function applyIdentity(root) {
+    const scope = root || document;
+    if (!root) hasProjectCards = Boolean(document.querySelector(".project-card"));
     const year = new Date().getFullYear();
     const [a, b] = IDENTITY.domain.split(".");
-    document.querySelectorAll('[data-id="brand"]').forEach((el) => { el.innerHTML = `${a}<span>.${b}</span>`; });
-    document.querySelectorAll('[data-id="name"]').forEach((el) => { el.textContent = IDENTITY.name; });
-    document.querySelectorAll('[data-id="email"]').forEach((el) => { el.textContent = IDENTITY.email; });
-    document.querySelectorAll('[data-id="copyright"]').forEach((el) => { el.textContent = `© ${year} ${IDENTITY.name} (${IDENTITY.alias}) · ${IDENTITY.domain}`; });
-    document.querySelectorAll('[data-href-id="githubUrl"]').forEach((el) => el.setAttribute("href", IDENTITY.githubUrl));
-    document.querySelectorAll('[data-href-id="discordInvite"]').forEach((el) => el.setAttribute("href", IDENTITY.discordInvite));
-    document.querySelectorAll('[data-href-id="robloxUrl"]').forEach((el) => el.setAttribute("href", IDENTITY.robloxUrl));
+    scope.querySelectorAll('[data-id="brand"]').forEach((el) => { el.innerHTML = `${a}<span>.${b}</span>`; });
+    scope.querySelectorAll('[data-id="name"]').forEach((el) => {
+      el.textContent = IDENTITY.name;
+      el.setAttribute("data-text", IDENTITY.name);
+    });
+    scope.querySelectorAll('[data-id="email"]').forEach((el) => { el.textContent = IDENTITY.email; });
+    scope.querySelectorAll('[data-id="copyright"]').forEach((el) => { el.textContent = `© ${year} ${IDENTITY.name} (${IDENTITY.alias}) · ${IDENTITY.domain}`; });
+    scope.querySelectorAll('[data-href-id="githubUrl"]').forEach((el) => el.setAttribute("href", IDENTITY.githubUrl));
+    scope.querySelectorAll('[data-href-id="discordInvite"]').forEach((el) => el.setAttribute("href", IDENTITY.discordInvite));
+    scope.querySelectorAll('[data-href-id="robloxUrl"]').forEach((el) => el.setAttribute("href", IDENTITY.robloxUrl));
   }
 
   const AUDIO_VOL_KEY = "luau_volume";
@@ -812,49 +755,98 @@
     document.body.classList.add("has-custom-cursor");
 
     let tx = -100, ty = -100;
+    let ringScale = 1, dotScale = 1;
+    let targetRingScale = 1, targetDotScale = 1;
     let visible = false;
     let hovering = false;
+    let down = false;
+    let lastTarget = null;
+    let dirty = false;
+    let rafId = null;
 
-    const INTERACTIVE = 'a, button, input, [role="button"], .project-card, #enter-screen, .drawer-close';
+    const INTERACTIVE = 'a, button, input, [role="button"], .project-card, #enter-screen, .drawer-close, .peek-main.is-zoomable';
+
+    function flush() {
+      rafId = null;
+      const ds = targetDotScale - dotScale;
+      const rs = targetRingScale - ringScale;
+      dotScale = Math.abs(ds) < 0.004 ? targetDotScale : dotScale + ds * 0.34;
+      ringScale = Math.abs(rs) < 0.004 ? targetRingScale : ringScale + rs * 0.28;
+
+      if (dirty || Math.abs(ds) >= 0.004 || Math.abs(rs) >= 0.004) {
+        dirty = false;
+        dot.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${dotScale.toFixed(3)})`;
+        ring.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${ringScale.toFixed(3)})`;
+        aura.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+      }
+
+      if (Math.abs(targetDotScale - dotScale) >= 0.004 || Math.abs(targetRingScale - ringScale) >= 0.004) {
+        rafId = window.requestAnimationFrame(flush);
+      }
+    }
+
+    function schedule() {
+      if (rafId === null) rafId = window.requestAnimationFrame(flush);
+    }
+
+    function updateScaleTargets() {
+      targetRingScale = down ? 0.8 : hovering ? 1.48 : 1;
+      targetDotScale = hovering ? 0.6 : 1;
+      schedule();
+    }
 
     document.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
       tx = e.clientX;
       ty = e.clientY;
-      const tr = `translate3d(${tx}px, ${ty}px, 0)`;
-      dot.style.transform = tr;
-      ring.style.transform = tr;
-      aura.style.transform = tr;
+      dirty = true;
 
       if (!visible) {
         visible = true;
         document.body.classList.add("is-cur-visible");
       }
-      const nextHover = Boolean(e.target && e.target.closest && e.target.closest(INTERACTIVE));
-      if (nextHover !== hovering) {
-        hovering = nextHover;
-        document.body.classList.toggle("is-cur-hover", hovering);
+
+      if (e.target !== lastTarget) {
+        lastTarget = e.target;
+        const nextHover = Boolean(e.target && e.target.closest && e.target.closest(INTERACTIVE));
+        if (nextHover !== hovering) {
+          hovering = nextHover;
+          document.body.classList.toggle("is-cur-hover", hovering);
+          updateScaleTargets();
+        }
       }
+
+      schedule();
     }, { passive: true });
 
     document.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "mouse") document.body.classList.add("is-cur-down");
+      if (e.pointerType !== "mouse") return;
+      down = true;
+      document.body.classList.add("is-cur-down");
+      updateScaleTargets();
     }, { passive: true });
 
     document.addEventListener("pointerup", () => {
+      down = false;
       document.body.classList.remove("is-cur-down");
+      updateScaleTargets();
     }, { passive: true });
 
     document.addEventListener("mouseleave", () => {
       visible = false;
       hovering = false;
+      down = false;
+      lastTarget = null;
       document.body.classList.remove("is-cur-visible", "is-cur-hover", "is-cur-down");
+      updateScaleTargets();
     });
 
     document.addEventListener("mouseenter", () => {
       if (tx >= 0 && ty >= 0) {
         visible = true;
         document.body.classList.add("is-cur-visible");
+        dirty = true;
+        schedule();
       }
     });
   }
@@ -929,8 +921,8 @@
     twTimer = window.setTimeout(tick, 40);
   }
 
-  function syncStackMarquee() {
-    const wrap = document.querySelector("[data-stack-marquee]");
+  function syncStackMarquee(root) {
+    const wrap = (root || document).querySelector("[data-stack-marquee]");
     if (!wrap) return;
     const raw = ui("approach.stack");
     const items = raw.split(" · ").map((s) => s.trim()).filter(Boolean);
@@ -950,37 +942,40 @@
     });
   }
 
-  function applyLang() {
+  function applyLang(opts) {
+    const skipCycle = Boolean(opts && opts.skipCycle);
+    const scope = (opts && opts.root) || document;
     document.documentElement.lang = lang;
     const tk = document.body.getAttribute("data-title-key");
     if (tk) document.title = ui(tk);
-    const nav = document.querySelector(".nav-links");
-    if (nav) nav.setAttribute("aria-label", ui("nav.aria"));
-    const ls = document.querySelector(".lang-switch");
-    if (ls) ls.setAttribute("aria-label", ui("lang.aria"));
-    const gate = document.getElementById("enter-screen");
-    if (gate) gate.setAttribute("aria-label", ui("enter.aria"));
-    const verified = document.querySelector(".hero-verified");
+    if (!opts || !opts.root) {
+      const nav = document.querySelector(".nav-links");
+      if (nav) nav.setAttribute("aria-label", ui("nav.aria"));
+      const ls = document.querySelector(".lang-switch");
+      if (ls) ls.setAttribute("aria-label", ui("lang.aria"));
+      const gate = document.getElementById("enter-screen");
+      if (gate) gate.setAttribute("aria-label", ui("enter.aria"));
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        const active = b.getAttribute("data-lang") === lang;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      syncAudioUI();
+    }
+    const verified = scope.querySelector(".hero-verified");
     if (verified) verified.setAttribute("aria-label", ui("hero.verified"));
-    if (drawerOpenId) renderProjectDrawer(drawerOpenId);
-    syncProjectCycle(true);
-    syncStackMarquee();
+    if (drawerOpenId && (!opts || !opts.root)) renderProjectDrawer(drawerOpenId);
+    if (!skipCycle) syncProjectCycle(true);
+    syncStackMarquee(scope);
 
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
+    scope.querySelectorAll("[data-i18n]").forEach((el) => {
       if (el.classList.contains("hero-lead")) return;
       const k = el.getAttribute("data-i18n");
       const v = ui(k);
       if (v && v !== k) el.textContent = v;
     });
 
-    document.querySelectorAll(".lang-btn").forEach((b) => {
-      const active = b.getAttribute("data-lang") === lang;
-      b.classList.toggle("is-active", active);
-      b.setAttribute("aria-pressed", String(active));
-    });
-
-    syncAudioUI();
-    if (document.body.dataset.booted === "1" && !document.getElementById("enter-screen")) {
+    if (document.body.dataset.booted === "1" && !document.getElementById("enter-screen") && (!opts || !opts.root)) {
       const fromRoute = document.body.dataset.routeTransition === "1";
       document.body.dataset.routeTransition = "0";
       window.clearTimeout(twTimer);
@@ -988,7 +983,7 @@
       if (leadNow) {
         if (fromRoute) {
           leadNow.innerHTML = '<span class="tw-text"></span><span class="tw-caret" aria-hidden="true"></span>';
-          twTimer = window.setTimeout(() => startTypewriter(true), 460);
+          twTimer = window.setTimeout(() => startTypewriter(true), 300);
         } else {
           startTypewriter();
         }
@@ -999,13 +994,14 @@
   function triggerEnter() {
     const els = document.querySelectorAll("main .enter");
     els.forEach((el) => el.classList.remove("is-in", "is-ready"));
-    void document.body.offsetWidth;
     window.requestAnimationFrame(() => {
-      els.forEach((el) => el.classList.add("is-in"));
+      window.requestAnimationFrame(() => {
+        els.forEach((el) => el.classList.add("is-in"));
+      });
     });
     window.setTimeout(() => {
       els.forEach((el) => el.classList.add("is-ready"));
-    }, 900);
+    }, 620);
   }
 
   function parsePage(html) {
@@ -1029,6 +1025,35 @@
     return parsed;
   }
 
+  function warmMediaUrl(src) {
+    if (!isHttp || !src || preloadedImages.has(src)) return;
+    const img = new Image();
+    img.decoding = "async";
+    img.src = src;
+    preloadedImages.set(src, img);
+    if (typeof img.decode === "function") img.decode().catch(() => {});
+  }
+
+  function warmProjectMedia() {
+    if (!isHttp) return;
+    const first = [];
+    const rest = [];
+    PROJECT_ORDER.forEach((pid, pIdx) => {
+      const p = PROJECT_DETAILS[pid];
+      if (!p || !Array.isArray(p.media)) return;
+      p.media.forEach((item, mIdx) => {
+        const u = item.kind === "video" ? item.poster : item.src;
+        if (!u) return;
+        if (pIdx === 0 && (mIdx === 0 || mIdx === 1 || mIdx === p.media.length - 1)) first.push(u);
+        else rest.push(u);
+      });
+    });
+    first.forEach(warmMediaUrl);
+    if (rest.length) {
+      window.setTimeout(() => rest.forEach(warmMediaUrl), 350);
+    }
+  }
+
   function prefetchAllNav() {
     if (!isHttp) return;
     const seen = new Set();
@@ -1046,10 +1071,10 @@
         .then((txt) => { if (txt) pageCache.set(key, parsePage(txt)); })
         .catch(() => {});
     });
+    warmProjectMedia();
   }
 
   let routeBarEl = null;
-  let routeVeilEl = null;
   let routeBarTimer = null;
 
   function ensureRouteChrome() {
@@ -1059,12 +1084,6 @@
       routeBarEl.setAttribute("aria-hidden", "true");
       document.body.appendChild(routeBarEl);
     }
-    if (!routeVeilEl) {
-      routeVeilEl = document.createElement("div");
-      routeVeilEl.className = "route-veil";
-      routeVeilEl.setAttribute("aria-hidden", "true");
-      document.body.appendChild(routeVeilEl);
-    }
   }
 
   function startRouteChrome() {
@@ -1072,17 +1091,19 @@
     window.clearTimeout(routeBarTimer);
     routeBarEl.style.transition = "none";
     routeBarEl.classList.remove("is-done", "is-loading");
-    void routeBarEl.offsetWidth;
-    routeBarEl.style.transition = "";
-    routeBarEl.classList.add("is-loading");
-    routeVeilEl.classList.add("is-active");
+    routeBarEl.style.opacity = "";
+    window.requestAnimationFrame(() => {
+      if (!routeBarEl) return;
+      routeBarEl.style.transition = "";
+      routeBarEl.classList.add("is-loading");
+    });
   }
 
   function finishRouteChrome() {
-    if (!routeBarEl || !routeVeilEl) return;
+    window.clearTimeout(routeBarDelayTimer);
+    if (!routeBarEl || !routeBarEl.classList.contains("is-loading")) return;
     routeBarEl.classList.remove("is-loading");
     routeBarEl.classList.add("is-done");
-    routeVeilEl.classList.remove("is-active");
     window.clearTimeout(routeBarTimer);
     routeBarTimer = window.setTimeout(() => {
       if (routeBarEl) {
@@ -1092,63 +1113,127 @@
             routeBarEl.classList.remove("is-done");
             routeBarEl.style.opacity = "";
           }
-        }, 280);
+        }, 200);
       }
-    }, 220);
+    }, 150);
+  }
+
+  function spawnGhost(mainEl) {
+    document.querySelectorAll(".page-ghost").forEach((n) => n.remove());
+    window.clearTimeout(ghostTimer);
+    if (!mainEl) return null;
+
+    const r = mainEl.getBoundingClientRect();
+    const cs = window.getComputedStyle(mainEl);
+    const ghost = document.createElement("div");
+    ghost.className = "page-ghost";
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.style.top = `${r.top}px`;
+    ghost.style.left = `${r.left}px`;
+    ghost.style.width = `${r.width}px`;
+    ghost.style.height = `${r.height}px`;
+    ghost.style.paddingTop = cs.paddingTop;
+    ghost.style.paddingBottom = cs.paddingBottom;
+
+    const clone = document.createDocumentFragment();
+    Array.from(mainEl.childNodes).forEach((node) => {
+      clone.appendChild(node.cloneNode(true));
+    });
+    ghost.appendChild(clone);
+
+    ghost.querySelectorAll("video").forEach((v) => {
+      const poster = v.getAttribute("poster");
+      if (poster) {
+        const img = document.createElement("img");
+        img.src = poster;
+        img.alt = "";
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "contain";
+        img.style.display = "block";
+        v.replaceWith(img);
+      } else {
+        v.remove();
+      }
+    });
+    ghost.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    ghost.querySelectorAll(".enter").forEach((el) => el.classList.add("is-in", "is-ready"));
+
+    document.body.appendChild(ghost);
+    return ghost;
   }
 
   async function navigate(href, options) {
     const opts = options || {};
     const absUrl = cleanAbsUrl(href);
     const curClean = cleanAbsUrl(window.location.href);
-    if ((!opts.force && absUrl === curClean) || navigating) return;
+    if (!opts.force && absUrl === curClean) return;
 
     if (!isHttp) {
       window.location.href = new URL(href, window.location.href).href;
       return;
     }
 
-    navigating = true;
+    const token = ++navSeq;
     closeProjectDrawer();
     stopTypewriter();
-    const main = document.querySelector("main");
-    const footer = document.querySelector(".site-footer");
+    const activeVid = document.querySelector("main video");
+    if (activeVid && !activeVid.paused) {
+      try { activeVid.pause(); } catch (_) {}
+    }
 
-    startRouteChrome();
+    const key = normalizeRoute(absUrl);
+    const isCached = pageCache.has(key);
+    window.clearTimeout(routeBarDelayTimer);
+    if (!isCached) {
+      routeBarDelayTimer = window.setTimeout(() => {
+        if (token === navSeq) startRouteChrome();
+      }, 120);
+    }
 
     try {
-      const dataPromise = loadPageData(absUrl);
-      const exitPromise = new Promise((resolve) => {
-        if (main) main.classList.add("is-exiting");
-        if (footer) footer.classList.add("is-exiting");
-        window.setTimeout(resolve, 260);
-      });
-
-      const [data] = await Promise.all([dataPromise, exitPromise]);
+      const data = isCached ? pageCache.get(key) : await loadPageData(absUrl);
+      if (token !== navSeq) return;
       if (!data || !data.mainHtml) { window.location.href = absUrl; return; }
 
-      await new Promise((resolve) => window.setTimeout(resolve, 70));
+      const main = document.querySelector("main");
+      const ghost = spawnGhost(main);
 
       if (data.titleKey) document.body.setAttribute("data-title-key", data.titleKey);
       else document.body.removeAttribute("data-title-key");
 
-      if (main) {
-        main.style.transition = "none";
-        main.innerHTML = data.mainHtml;
-        main.classList.remove("is-exiting");
-        main.style.transition = "";
+      const stageWrap = document.createElement("div");
+      stageWrap.innerHTML = data.mainHtml;
+      applyIdentity(stageWrap);
+      applyLang({ root: stageWrap, skipCycle: true });
+      const leadDraft = stageWrap.querySelector(".hero-lead");
+      if (leadDraft) {
+        leadDraft.innerHTML = '<span class="tw-text"></span><span class="tw-caret" aria-hidden="true"></span>';
       }
+      stageWrap.querySelectorAll(".enter").forEach((el) => {
+        el.classList.add("is-in", "is-ready");
+      });
+
+      if (main) {
+        main.classList.add("is-route-enter");
+        main.replaceChildren(...stageWrap.childNodes);
+      }
+
+      hasProjectCards = Boolean(main && main.querySelector(".project-card"));
 
       const curFooter = document.querySelector(".site-footer");
       let activeFooter = null;
       if (data.footerNode && curFooter) {
-        curFooter.innerHTML = data.footerNode.innerHTML;
-        curFooter.classList.remove("is-exiting");
-        curFooter.classList.add("is-entering");
-        activeFooter = curFooter;
+        const fDraft = data.footerNode.cloneNode(true);
+        applyIdentity(fDraft);
+        applyLang({ root: fDraft, skipCycle: true });
+        curFooter.classList.remove("is-exiting", "is-entering");
+        curFooter.replaceChildren(...fDraft.childNodes);
       } else if (data.footerNode && !curFooter) {
         const toastEl = document.getElementById("toast");
         const nextF = data.footerNode.cloneNode(true);
+        applyIdentity(nextF);
+        applyLang({ root: nextF, skipCycle: true });
         nextF.classList.add("is-entering");
         document.body.insertBefore(nextF, toastEl);
         activeFooter = nextF;
@@ -1163,26 +1248,36 @@
         routeStack.push(absUrl);
       }
 
-      window.scrollTo({ top: 0, behavior: "instant" });
-      document.body.dataset.routeTransition = "1";
+      if (window.scrollY !== 0) window.scrollTo({ top: 0, behavior: "instant" });
       syncHeaderForRoute(absUrl);
-      applyIdentity();
-      applyLang();
-      triggerEnter();
-      if (activeFooter) {
-        void activeFooter.offsetWidth;
-        window.requestAnimationFrame(() => {
-          activeFooter.style.transition = "opacity 460ms cubic-bezier(0.16, 1, 0.3, 1) 120ms";
-          activeFooter.classList.remove("is-entering");
-          window.setTimeout(() => { activeFooter.style.transition = ""; }, 650);
-        });
+      syncProjectCycle(true);
+
+      const leadNow = document.querySelector(".hero-lead");
+      if (leadNow && !document.getElementById("enter-screen")) {
+        window.clearTimeout(twTimer);
+        twTimer = window.setTimeout(() => {
+          if (token === navSeq) startTypewriter(true);
+        }, 200);
       }
+
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          if (token !== navSeq) return;
+          if (ghost) ghost.classList.add("is-leaving");
+          if (main) main.classList.remove("is-route-enter");
+          if (activeFooter) activeFooter.classList.remove("is-entering");
+        });
+      });
+
+      ghostTimer = window.setTimeout(() => {
+        if (ghost && ghost.isConnected) ghost.remove();
+      }, 220);
+
       finishRouteChrome();
     } catch (_) {
+      if (token !== navSeq) return;
       finishRouteChrome();
       window.location.href = absUrl;
-    } finally {
-      navigating = false;
     }
   }
 
@@ -1221,6 +1316,7 @@
   let cardSpotRaf = null;
   let lastCardEvent = null;
   document.addEventListener("pointermove", (e) => {
+    if (!hasProjectCards) return;
     lastCardEvent = e;
     if (cardSpotRaf !== null) return;
     cardSpotRaf = window.requestAnimationFrame(() => {
@@ -1323,24 +1419,296 @@
     navigate(cur, { push: false, force: true });
   });
 
-  const PROJECT_ORDER = ["p1", "p2", "p3", "p4"];
+  const PROJECT_ORDER = ["p3", "p1", "p2"];
   const PROJECT_INTERVAL = 5500;
   let activeProjectIndex = 0;
+  let activeMediaIndex = 0;
   let projCycleRaf = null;
   let projCycleSwapTimer = null;
   let projCycleLastTs = 0;
   let projCycleElapsed = 0;
   let projCycleHoldUntil = 0;
   let projCyclePaused = false;
+  let projMediaPlaying = false;
+  let wasBgPlayingBeforeVideo = false;
   let projCycleBoundEl = null;
+  let lightboxEl = null;
+  let lightboxOpen = false;
+
+  function mediaLabel(item) {
+    return lang === "tr" ? (item.labelTr || item.labelEn || "") : (item.labelEn || item.labelTr || "");
+  }
+
+  let projCycleHoldTimer = null;
+
+  function restartProjBar(fill, delayMs) {
+    if (!fill) return;
+    fill.classList.remove("is-running");
+    fill.style.animation = "none";
+    window.clearTimeout(projCycleHoldTimer);
+    window.requestAnimationFrame(() => {
+      if (!fill.isConnected) return;
+      fill.style.animation = "";
+      if (delayMs > 0) {
+        projCycleHoldTimer = window.setTimeout(() => {
+          if (!projCyclePaused && !projMediaPlaying && !lightboxOpen && !document.hidden) {
+            fill.classList.add("is-running");
+          }
+        }, delayMs);
+      } else if (!projCyclePaused && !projMediaPlaying && !lightboxOpen && !document.hidden) {
+        window.requestAnimationFrame(() => {
+          if (!projCyclePaused && !projMediaPlaying && !lightboxOpen && !document.hidden) {
+            fill.classList.add("is-running");
+          }
+        });
+      }
+    });
+  }
+
+  function updateProjBarPause() {
+    const fill = document.getElementById("proj-progress-fill");
+    if (!fill) return;
+    const shouldRun = !projCyclePaused && !projMediaPlaying && !lightboxOpen && !document.hidden;
+    fill.classList.toggle("is-running", shouldRun);
+  }
+
+  function handleVideoPlay() {
+    projMediaPlaying = true;
+    updateProjBarPause();
+    if (audioEl && !audioEl.paused) {
+      wasBgPlayingBeforeVideo = true;
+      audioEl.pause();
+    }
+  }
+
+  function handleVideoStop() {
+    projMediaPlaying = false;
+    updateProjBarPause();
+    if (wasBgPlayingBeforeVideo && audioEl && !isMuted) {
+      wasBgPlayingBeforeVideo = false;
+      const p = audioEl.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
+  }
+
+  function buildPeekNode(item, isMain) {
+    if (item.src) {
+      if (item.kind === "video") {
+        if (isMain) {
+          const vid = document.createElement("video");
+          vid.src = item.src;
+          if (item.poster) vid.poster = item.poster;
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.preload = "none";
+          vid.addEventListener("play", handleVideoPlay);
+          vid.addEventListener("pause", handleVideoStop);
+          vid.addEventListener("ended", handleVideoStop);
+          return vid;
+        }
+        const wrap = document.createElement("div");
+        wrap.className = "peek-mock peek-mock-video";
+        wrap.style.padding = "0";
+        if (item.poster) {
+          const pImg = document.createElement("img");
+          pImg.src = item.poster;
+          pImg.alt = mediaLabel(item);
+          wrap.appendChild(pImg);
+        }
+        const badge = document.createElement("span");
+        badge.className = "peek-play-badge";
+        const play = document.createElement("span");
+        play.className = "peek-play";
+        play.innerHTML = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8l9 5.2-9 5.2V2.8z"/></svg>';
+        badge.appendChild(play);
+        wrap.appendChild(badge);
+        return wrap;
+      }
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = mediaLabel(item);
+      img.loading = isMain ? "eager" : "lazy";
+      img.decoding = "async";
+      return img;
+    }
+
+    const mock = document.createElement("div");
+    mock.className = "peek-mock" + (item.kind === "video" ? " peek-mock-video" : "");
+
+    if (item.kind === "video") {
+      const play = document.createElement("span");
+      play.className = "peek-play";
+      play.innerHTML = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8l9 5.2-9 5.2V2.8z"/></svg>';
+      mock.appendChild(play);
+      const lbl = document.createElement("span");
+      lbl.className = "peek-mock-label";
+      lbl.textContent = mediaLabel(item);
+      mock.appendChild(lbl);
+      const meta = document.createElement("span");
+      meta.className = "peek-mock-meta";
+      meta.textContent = item.meta || "MP4";
+      mock.appendChild(meta);
+    } else {
+      const bars = document.createElement("div");
+      bars.className = "peek-mock-bars";
+      const head = document.createElement("div");
+      head.className = "peek-mock-head";
+      head.textContent = item.kind === "log" ? "#audit-logs" : item.kind === "embed" ? "SYSTEM RESTORED" : "/guard config";
+      bars.appendChild(head);
+      const b1 = document.createElement("span");
+      b1.className = "peek-bar hi";
+      const b2 = document.createElement("span");
+      b2.className = "peek-bar";
+      const b3 = document.createElement("span");
+      b3.className = "peek-bar dim";
+      bars.appendChild(b1);
+      bars.appendChild(b2);
+      bars.appendChild(b3);
+      mock.appendChild(bars);
+      const lbl = document.createElement("span");
+      lbl.className = "peek-mock-label";
+      lbl.textContent = mediaLabel(item);
+      mock.appendChild(lbl);
+      const meta = document.createElement("span");
+      meta.className = "peek-mock-meta";
+      meta.textContent = item.meta || "SCREENSHOT";
+      mock.appendChild(meta);
+    }
+    return mock;
+  }
+
+  function renderProjectPeek(stage, p, animate) {
+    const peek = stage && stage.querySelector("#proj-peek");
+    if (!peek) return;
+    const list = p && Array.isArray(p.media) ? p.media : [];
+    stage.classList.toggle("has-media", list.length > 0);
+    if (!list.length) {
+      peek.hidden = true;
+      return;
+    }
+
+    peek.hidden = false;
+    activeMediaIndex = ((activeMediaIndex % list.length) + list.length) % list.length;
+    const prevIdx = (activeMediaIndex - 1 + list.length) % list.length;
+    const nextIdx = (activeMediaIndex + 1) % list.length;
+
+    const prevBtn = peek.querySelector("#peek-prev");
+    const mainBox = peek.querySelector("#peek-main");
+    const nextBtn = peek.querySelector("#peek-next");
+    const cap = peek.querySelector("#peek-caption");
+
+    function paint() {
+      if (prevBtn) {
+        prevBtn.textContent = "";
+        prevBtn.appendChild(buildPeekNode(list[prevIdx], false));
+        prevBtn.setAttribute("aria-label", mediaLabel(list[prevIdx]));
+      }
+      if (mainBox) {
+        mainBox.textContent = "";
+        mainBox.appendChild(buildPeekNode(list[activeMediaIndex], true));
+        mainBox.classList.toggle("is-zoomable", Boolean(list[activeMediaIndex].src && list[activeMediaIndex].kind !== "video"));
+      }
+      if (nextBtn) {
+        nextBtn.textContent = "";
+        nextBtn.appendChild(buildPeekNode(list[nextIdx], false));
+        nextBtn.setAttribute("aria-label", mediaLabel(list[nextIdx]));
+      }
+      if (cap) {
+        cap.textContent = mediaLabel(list[activeMediaIndex]) + " · " + (list[activeMediaIndex].meta || "");
+      }
+    }
+
+    if (!animate || !mainBox) {
+      paint();
+      return;
+    }
+    mainBox.classList.add("is-swap");
+    window.setTimeout(() => {
+      paint();
+      window.requestAnimationFrame(() => mainBox.classList.remove("is-swap"));
+    }, 150);
+  }
+
+  function stepActiveMedia(delta, animate) {
+    const root = document.querySelector("[data-proj-cycle]");
+    const stage = root && root.querySelector("#proj-stage");
+    const fill = root && root.querySelector("#proj-progress-fill");
+    const p = PROJECT_DETAILS[PROJECT_ORDER[activeProjectIndex]];
+    if (!root || !stage || !p || !Array.isArray(p.media) || !p.media.length) return;
+    handleVideoStop();
+    activeMediaIndex = (activeMediaIndex + delta + p.media.length) % p.media.length;
+    restartProjBar(fill, 0);
+    renderProjectPeek(stage, p, animate);
+    if (lightboxOpen && lightboxEl) {
+      const item = p.media[activeMediaIndex];
+      lightboxEl.querySelector(".lightbox-label").textContent = mediaLabel(item);
+      const box = lightboxEl.querySelector(".lightbox-stage");
+      box.textContent = "";
+      box.appendChild(buildPeekNode(item, true));
+    }
+  }
+
+  function closeMediaLightbox() {
+    if (!lightboxEl || !lightboxOpen) return;
+    lightboxOpen = false;
+    updateProjBarPause();
+    handleVideoStop();
+    const stage = lightboxEl.querySelector(".lightbox-stage");
+    if (stage) stage.textContent = "";
+    lightboxEl.classList.remove("is-open");
+    lightboxEl.setAttribute("aria-hidden", "true");
+    projCycleLastTs = 0;
+  }
+
+  function openMediaLightbox(item) {
+    if (!item || !item.src) return;
+    if (!lightboxEl) {
+      lightboxEl = document.createElement("div");
+      lightboxEl.className = "media-lightbox";
+      lightboxEl.setAttribute("role", "dialog");
+      lightboxEl.setAttribute("aria-modal", "true");
+      lightboxEl.setAttribute("aria-hidden", "true");
+      lightboxEl.innerHTML =
+        '<div class="lightbox-inner">' +
+          '<div class="lightbox-top">' +
+            '<span class="lightbox-label"></span>' +
+            '<div class="lightbox-actions">' +
+              '<button type="button" class="drawer-close lightbox-prev" aria-label="Previous">←</button>' +
+              '<button type="button" class="drawer-close lightbox-next" aria-label="Next">→</button>' +
+              '<button type="button" class="drawer-close lightbox-close"></button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lightbox-stage"></div>' +
+        '</div>';
+      lightboxEl.addEventListener("click", (ev) => {
+        if (ev.target === lightboxEl || ev.target.closest(".lightbox-close")) {
+          closeMediaLightbox();
+        } else if (ev.target.closest(".lightbox-prev")) {
+          stepActiveMedia(-1, false);
+        } else if (ev.target.closest(".lightbox-next")) {
+          stepActiveMedia(1, false);
+        }
+      });
+      document.body.appendChild(lightboxEl);
+    }
+    lightboxOpen = true;
+    updateProjBarPause();
+    lightboxEl.querySelector(".lightbox-label").textContent = mediaLabel(item);
+    lightboxEl.querySelector(".lightbox-close").textContent = ui("drawer.close");
+    const box = lightboxEl.querySelector(".lightbox-stage");
+    box.textContent = "";
+    box.appendChild(buildPeekNode(item, true));
+    lightboxEl.setAttribute("aria-hidden", "false");
+    lightboxEl.classList.add("is-open");
+  }
 
   function stopProjectCycle() {
-    if (projCycleRaf !== null) {
-      window.cancelAnimationFrame(projCycleRaf);
-      projCycleRaf = null;
-    }
+    window.clearTimeout(projCycleHoldTimer);
+    projCycleHoldTimer = null;
     window.clearTimeout(projCycleSwapTimer);
     projCycleSwapTimer = null;
+    handleVideoStop();
+    closeMediaLightbox();
   }
 
   function fillProjectStage(stage, id) {
@@ -1355,18 +1723,53 @@
     if (title) title.textContent = p.title;
     if (desc) desc.textContent = copy.approach;
     if (stack) stack.textContent = p.stack.join(" · ");
+    renderProjectPeek(stage, p, false);
   }
 
-  function advanceProjectCycle() {
+  let projLastPct = -1;
+
+  function renderProjectDots(root) {
+    const wrap = root && root.querySelector("#proj-dots");
+    if (!wrap) return;
+    if (wrap.children.length !== PROJECT_ORDER.length) {
+      wrap.textContent = "";
+      PROJECT_ORDER.forEach((pid, idx) => {
+        const p = PROJECT_DETAILS[pid];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "proj-dot" + (idx === activeProjectIndex ? " is-active" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(idx === activeProjectIndex));
+        btn.setAttribute("aria-label", p ? p.title : pid);
+        btn.setAttribute("title", p ? p.title : pid);
+        btn.addEventListener("click", () => jumpToProject(idx));
+        wrap.appendChild(btn);
+      });
+      return;
+    }
+    Array.from(wrap.children).forEach((btn, idx) => {
+      const act = idx === activeProjectIndex;
+      btn.classList.toggle("is-active", act);
+      btn.setAttribute("aria-selected", String(act));
+    });
+  }
+
+  function jumpToProject(targetIdx) {
     const root = document.querySelector("[data-proj-cycle]");
     const stage = root && root.querySelector("#proj-stage");
     const fill = root && root.querySelector("#proj-progress-fill");
-    if (!root || !stage) { stopProjectCycle(); return; }
-
-    activeProjectIndex = (activeProjectIndex + 1) % PROJECT_ORDER.length;
+    if (!root || !stage) return;
+    const nextIdx = ((targetIdx % PROJECT_ORDER.length) + PROJECT_ORDER.length) % PROJECT_ORDER.length;
+    if (nextIdx === activeProjectIndex) {
+      restartProjBar(fill, 0);
+      return;
+    }
+    handleVideoStop();
+    activeProjectIndex = nextIdx;
+    activeMediaIndex = 0;
     const nextId = PROJECT_ORDER[activeProjectIndex];
-    if (fill) fill.style.transform = "scaleX(0)";
-    projCycleElapsed = 0;
+    renderProjectDots(root);
+    restartProjBar(fill, 260);
 
     stage.classList.add("is-leaving");
     window.clearTimeout(projCycleSwapTimer);
@@ -1378,26 +1781,11 @@
       window.requestAnimationFrame(() => {
         stage.classList.remove("is-entering");
       });
-    }, 260);
+    }, 240);
   }
 
-  function tickProjectCycle(now) {
-    const root = document.querySelector("[data-proj-cycle]");
-    if (!root) { stopProjectCycle(); return; }
-    const fill = root.querySelector("#proj-progress-fill");
-    const delta = projCycleLastTs ? Math.min(120, now - projCycleLastTs) : 0;
-    projCycleLastTs = now;
-
-    if (!projCyclePaused && !document.hidden && now >= projCycleHoldUntil) {
-      projCycleElapsed += delta;
-      const pct = Math.min(1, projCycleElapsed / PROJECT_INTERVAL);
-      if (fill) fill.style.transform = `scaleX(${pct.toFixed(4)})`;
-      if (projCycleElapsed >= PROJECT_INTERVAL) {
-        advanceProjectCycle();
-      }
-    }
-
-    projCycleRaf = window.requestAnimationFrame(tickProjectCycle);
+  function advanceProjectCycle() {
+    jumpToProject(activeProjectIndex + 1);
   }
 
   function syncProjectCycle(keepPosition) {
@@ -1415,24 +1803,49 @@
     if (isNewMount) {
       projCycleBoundEl = root;
       activeProjectIndex = 0;
-      projCycleElapsed = 0;
-      projCycleHoldUntil = performance.now() + 900;
+      activeMediaIndex = 0;
       projCyclePaused = false;
-      projCycleLastTs = 0;
-      if (fill) fill.style.transform = "scaleX(0)";
-      root.addEventListener("pointerenter", () => { projCyclePaused = true; });
-      root.addEventListener("pointerleave", () => { projCyclePaused = false; projCycleLastTs = 0; });
-    } else if (!keepPosition) {
-      projCycleElapsed = 0;
-      if (fill) fill.style.transform = "scaleX(0)";
+      projMediaPlaying = false;
+      root.addEventListener("pointerenter", () => { projCyclePaused = true; updateProjBarPause(); });
+      root.addEventListener("pointerleave", () => { projCyclePaused = false; updateProjBarPause(); });
+      if (fill) {
+        fill.addEventListener("animationend", (ev) => {
+          if (ev.animationName === "projFill" && !projCyclePaused && !projMediaPlaying && !lightboxOpen) {
+            advanceProjectCycle();
+          }
+        });
+      }
+
+      const projPrev = root.querySelector("#proj-prev");
+      const projNext = root.querySelector("#proj-next");
+      if (projPrev) projPrev.addEventListener("click", () => jumpToProject(activeProjectIndex - 1));
+      if (projNext) projNext.addEventListener("click", () => jumpToProject(activeProjectIndex + 1));
+
+      const prevBtn = root.querySelector("#peek-prev");
+      const nextBtn = root.querySelector("#peek-next");
+      const mainBox = root.querySelector("#peek-main");
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => stepActiveMedia(-1, true));
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => stepActiveMedia(1, true));
+      }
+      if (mainBox) {
+        mainBox.addEventListener("click", () => {
+          const p = PROJECT_DETAILS[PROJECT_ORDER[activeProjectIndex]];
+          const item = p && Array.isArray(p.media) ? p.media[activeMediaIndex] : null;
+          if (item && item.src && item.kind !== "video") openMediaLightbox(item);
+        });
+      }
+      fillProjectStage(stage, PROJECT_ORDER[activeProjectIndex]);
+      renderProjectDots(root);
+      restartProjBar(fill, 460);
+      return;
     }
 
     fillProjectStage(stage, PROJECT_ORDER[activeProjectIndex]);
-
-    if (projCycleRaf === null) {
-      projCycleLastTs = 0;
-      projCycleRaf = window.requestAnimationFrame(tickProjectCycle);
-    }
+    renderProjectDots(root);
+    if (!keepPosition) restartProjBar(fill, 0);
   }
 
   let drawerBackdrop = null;
@@ -1533,6 +1946,15 @@
   }
 
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightboxOpen) {
+      closeMediaLightbox();
+      return;
+    }
+    if (lightboxOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      e.preventDefault();
+      stepActiveMedia(e.key === "ArrowRight" ? 1 : -1, false);
+      return;
+    }
     if (e.key === "Escape" && drawerOpenId) {
       closeProjectDrawer();
       return;
